@@ -182,3 +182,11 @@
 #aevum-spiritual-game .cathedral-load-error{position:absolute;z-index:30;inset:15% 10%;display:grid;place-items:center;padding:25px;background:#160f0bf2;border:1px solid #c5a16a;color:#f4dfb7;text-align:center;font:16px/1.6 Georgia}
 
 .rosary-image-credit{margin:-9px 0 12px;color:#c7b28e;font:10px/1.5 Arial,sans-serif;text-align:right;letter-spacing:.02em}
+
+/* Always-available cathedral exit control */
+#aevum-spiritual-game .cathedral-home{position:absolute;z-index:20;top:18px;right:22px;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d0ad6caa;border-radius:3px;background:#100d0be8;color:#f4e2c1;font:700 10px Arial;letter-spacing:.13em;cursor:pointer;box-shadow:0 4px 18px #0008;backdrop-filter:blur(8px)}
+#aevum-spiritual-game .cathedral-home:hover{background:#c5a16a;color:#21170d}
+#aevum-spiritual-game .cathedral-home span{font-size:9px}
+#aevum-spiritual-game .cathedral-start-card .cathedral-start-home{display:block;margin:0 auto 12px;padding:10px 15px;background:transparent;border:1px solid #d0ad6c88;color:#f1dfbf;font:700 9px Arial;letter-spacing:.12em}
+#aevum-spiritual-game .cathedral-start-card .cathedral-start-home:hover{background:#c5a16a;color:#21170d}
+@media(max-width:560px){#aevum-spiritual-game .cathedral-home{top:10px;right:10px;padding:8px 10px;font-size:9px}}
