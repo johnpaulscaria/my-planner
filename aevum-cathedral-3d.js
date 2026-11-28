@@ -167,6 +167,40 @@ async function init(){
     const flame=add(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0xffc36b}),x,2.95,-27.9);
     const light=new THREE.PointLight(0xffb95f,3.5,5,2);light.position.set(x,3,-27.8);world.add(light);flames.push(light);
   }
+  // Framed Sacred Heart of Jesus above the sanctuary.
+  // N. Currier, 1848; public-domain image from the Library of Congress.
+  {
+    box(3.45,4.45,.2,mats.gold,0,5.15,-33.68);
+    box(3.22,4.22,.08,mats.wood,0,5.15,-33.55);
+    const jesus=new THREE.Mesh(new THREE.PlaneGeometry(3.05,4.02),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+    jesus.position.set(0,5.15,-33.48);world.add(jesus);
+    const jt=new THREE.TextureLoader();jt.setCrossOrigin('anonymous');
+    jt.load('https://upload.wikimedia.org/wikipedia/commons/6/60/HeiligHart.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;jesus.material.map=t;jesus.material.needsUpdate=true;},undefined,e=>console.warn('Kairos Sacred Heart image unavailable:',e));
+  }
+  // Cross silhouette above the sanctuary, in front of the Sacred Heart image.
+  box(.2,2.6,.16,mats.gold,0,6.1,-32);
+  box(1.35,.2,.16,mats.gold,0,6.65,-32);
+  // Realistic altar dressing: linen, open missal, chalice, paten, candles and flowers.
+  box(4.12,.12,1.34,mats.ivory,0,1.17,-27);
+  box(4.14,.16,.08,new THREE.MeshStandardMaterial({color:0xf2e9d6,roughness:.95}),0,1.08,-27.66);
+  const altarBible=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.72),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+  altarBible.rotation.x=-Math.PI/2;altarBible.position.set(.9,1.245,-27.05);world.add(altarBible);
+  const bt=new THREE.TextureLoader();bt.setCrossOrigin('anonymous');
+  bt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;altarBible.material.map=t;altarBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos altar Bible image unavailable:',e));
+  const chaliceMat=new THREE.MeshStandardMaterial({color:0xc9a34f,metalness:.82,roughness:.22});
+  cylinder(.13,.19,.07,chaliceMat,-.85,1.29,-27.05,world,24);
+  cylinder(.045,.06,.36,chaliceMat,-.85,1.48,-27.05,world,20);
+  add(new THREE.SphereGeometry(.2,24,12,0,Math.PI*2,0,Math.PI/2),chaliceMat,-.85,1.7,-27.05);
+  cylinder(.22,.22,.035,chaliceMat,-.25,1.27,-27.05,world,32);
+  for(const x of [-1.52,1.52]){
+    cylinder(.07,.08,.46,mats.ivory,x,1.43,-27.3,world,18);
+    add(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:0xffc36b}),x,1.69,-27.3);
+    const light=new THREE.PointLight(0xffc16d,1.2,3,2);light.position.set(x,1.8,-27.3);world.add(light);
+  }
+  for(const x of [-1.85,1.85]){
+    cylinder(.13,.16,.22,mats.gold,x,1.3,-26.55,world,16);
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7;add(new THREE.SphereGeometry(.09,10,8),new THREE.MeshStandardMaterial({color:[0xb94b48,0xf1dfbd,0xd5a34b][i%3],roughness:.7}),x+Math.cos(a)*.18,1.52+Math.sin(i*2)*.05,-26.55+Math.sin(a)*.18);}
+  }
   // Cross silhouette above the sanctuary.
   box(.2,2.6,.16,mats.gold,0,6.1,-32);
   box(1.35,.2,.16,mats.gold,0,6.65,-32);
@@ -216,6 +250,10 @@ async function init(){
   box(.18,1.15,.18,mats.wood,5.25,.62,-17);
   box(.7,.12,.55,mats.wood,5.25,.08,-17);
   const bible=box(.68,.1,.5,mats.ivory,5.25,1.34,-17);bible.rotation.x=-.18;
+  const lecternBible=new THREE.Mesh(new THREE.PlaneGeometry(.66,.48),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+  lecternBible.rotation.x=-Math.PI/2+.18;lecternBible.position.set(5.25,1.405,-17);world.add(lecternBible);
+  const lbt=new THREE.TextureLoader();lbt.setCrossOrigin('anonymous');
+  lbt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;lecternBible.material.map=t;lecternBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos lectern Bible image unavailable:',e));
   box(.025,.12,.48,mats.gold,5.25,1.39,-17);
   // Confessional and writing desk.
   box(1.9,2.8,.8,mats.wood,-5.2,1.4,-5);
@@ -278,33 +316,31 @@ async function init(){
     add(new THREE.SphereGeometry(.08,8,8),skin,.48,1.55,.12,g);
     box(.12,.45,.1,trim,0,1.45,-.25,g);
   }
-  // Sculpted saint statues in side chapels, with robes, halos and attributes.
-  const makeSaint=(x,z,robeColor,pose=0)=>{
+  // Photographic saint statues in carved side-chapel niches.
+  // Saint Joseph photo by Yair-haklai (CC BY-SA 4.0); Saint Francis by Romainbehar (CC0 1.0).
+  const photoLoader=new THREE.TextureLoader();photoLoader.setCrossOrigin('anonymous');
+  const saintPhotos=[
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg'
+  ];
+  const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
-    const robe=new THREE.MeshStandardMaterial({color:robeColor,roughness:.88});
-    const skin=new THREE.MeshStandardMaterial({color:0xc79570,roughness:.82});
-    const trim=new THREE.MeshStandardMaterial({color:0xc3a16a,metalness:.45,roughness:.4});
-    box(.95,.55,.95,mats.darkStone,x,.0,z);
-    box(.82,.12,.82,mats.gold,x,.33,z);
-    add(new THREE.ConeGeometry(.36,1.35,10),robe,0,1.12,0,g);
-    add(new THREE.SphereGeometry(.2,14,12),skin,0,1.98,0,g);
-    const halo=add(new THREE.TorusGeometry(.34,.045,8,32),trim,0,2.02,-.12,g);halo.rotation.y=0;
-    between([-.22,1.65,0],[-.46,1.12,.12],.09,robe,g);
-    between([.22,1.65,0],[.48,1.35,-.05],.09,robe,g);
-    add(new THREE.SphereGeometry(.075,8,8),skin,-.46,1.12,.12,g);
-    add(new THREE.SphereGeometry(.075,8,8),skin,.48,1.35,-.05,g);
-    if(pose===1){
-      cylinder(.025,.025,1.65,trim,.62,1.55,-.04,g,8);
-      add(new THREE.SphereGeometry(.12,10,8),trim,.62,2.42,-.04,g);
-    }else{
-      box(.08,.52,.08,trim,-.52,1.42,-.1,g);
-      box(.34,.07,.08,trim,-.52,1.55,-.1,g);
-    }
+    box(1.45,.52,1.15,mats.darkStone,x,.02,z);
+    box(1.28,.12,1.02,mats.gold,x,.34,z);
+    box(1.9,3.25,.18,mats.darkStone,x,2.08,z);
+    box(1.68,3.02,.12,mats.woodLight,x,2.08,z);
+    const arch=add(new THREE.TorusGeometry(.83,.07,10,40,Math.PI),mats.gold,x,3.35,z);arch.rotation.z=Math.PI;
+    const photo=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.65),new THREE.MeshBasicMaterial({color:0xddd0bb,side:THREE.DoubleSide}));
+    photo.position.set(0,2.02,.12);g.add(photo);
+    photoLoader.load(saintPhotos[index%saintPhotos.length],tex=>{tex.colorSpace=THREE.SRGBColorSpace;photo.material.map=tex;photo.material.color.set(0xffffff);photo.material.needsUpdate=true;},undefined,e=>console.warn('Kairos saint photograph unavailable:',e));
+    const nicheLight=new THREE.PointLight(0xffd49a,1.6,5,2);nicheLight.position.set(x+(x<0?.5:-.5),3.1,z+1.1);world.add(nicheLight);
   };
-  makeSaint(-5.8,10,0x40516d,0);
-  makeSaint(5.8,10,0x633d36,1);
-  makeSaint(-5.8,-2,0x526044,1);
-  makeSaint(5.8,-24,0x4c3c60,0);
+  makeSaint(-5.8,10,0x40516d,0,0);
+  makeSaint(5.8,10,0x633d36,1,1);
+  makeSaint(-5.8,-2,0x526044,1,2);
+  makeSaint(5.8,-24,0x4c3c60,0,3);
   // Floating devotional interaction markers.
   const hotspot=(id,label,x,y,z,color=0xe4c27d)=>{
     const group=new THREE.Group();group.position.set(x,y,z);world.add(group);
