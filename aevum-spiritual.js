@@ -8,6 +8,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(STORE)||'{}');return x.date===today()?x:{date:today(),done:{},mysteries:[],extras:[]};}catch(e){return {date:today(),done:{},mysteries:[],extras:[]};}};
 let state=load(), player={x:50,y:88},keys={},target=null,dialog=null,game=null;
 const zones=[
+ {id:'altar',x:50,y:20,title:'The Altar',sub:'The heart of the cathedral',hint:'Pause before the altar. Offer this day to God.',object:'altar-object',mark:'✝'},
  {id:'mass',x:43,y:70,title:'Holy Mass',sub:'A place in the pews',hint:'Take your place and spend a moment in the presence of God.',object:'pew',mark:'✝'},
  {id:'prayer',x:54,y:34,title:'Personal Prayer',sub:'Before the altar',hint:'Spend a few quiet minutes in prayer before the altar.',object:'kneeler',mark:'✝'},
  {id:'rosary',x:19,y:47,title:'Holy Rosary',sub:'At Our Lady’s statue · Rosary book',hint:'Open the Rosary book for today’s mysteries.',object:'rosary-book',mark:'✧'},
@@ -30,7 +31,7 @@ function render(){
  if(!game)return;
  $('.aevum-date',game).textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
  $('.aevum-zones',game).innerHTML=zones.map(z=>'<button class="aevum-object '+z.object+'" data-zone="'+z.id+'" style="left:'+z.x+'%;top:'+z.y+'%" aria-label="Open '+z.title+'"><span class="object-art"><i>'+z.mark+'</i></span><span class="object-caption">'+z.title+(state.done[z.id]?' <b>✓</b>':'')+'<small>'+z.sub+'</small></span><span class="object-prompt">E · Interact</span></button>').join('');
- const items=[['mass','Holy Mass','Take a seat in the pews'],['prayer','Personal Prayer','Quiet time before the altar'],['rosary','Holy Rosary','Pray the mysteries with Mary'],['bible','Bible Reading','Spend time with Scripture'],['journal','Spiritual Journal','Write a short reflection']];
+ const items=[['altar','Visit the altar','Offer your day to God'],['mass','Holy Mass','Take a seat in the pews'],['prayer','Personal Prayer','Quiet time before the altar'],['rosary','Holy Rosary','Pray the mysteries with Mary'],['bible','Daily Scripture','Spend time with the Word'],['journal','Prayer Journal','Write a short reflection'],['confession','Examination of Conscience','Prepare your heart for reconciliation'],['calendar','Liturgical Year','Keep the Church year']];
  const done=items.filter(x=>state.done[x[0]]).length;
  $('.aevum-plan-items',game).innerHTML=items.map(x=>'<div class="aevum-plan-row"><span class="aevum-check '+(state.done[x[0]]?'done':'')+'">'+(state.done[x[0]]?'✓':'')+'</span><span>'+x[1]+'<small>'+(state.done[x[0]]?'Completed today':x[2])+'</small></span></div>').join('');
  $('.aevum-progress span',game).style.width=(done/items.length*100)+'%';
@@ -84,7 +85,7 @@ function onClick(e){
  const mv=e.target.closest('[data-move]');if(mv){const d=mv.dataset.move;if(d==='interact'){const z=nearest();if(z)interact(z.id);return;}const map={up:[0,-4],down:[0,4],left:[-4,0],right:[4,0]};move(...map[d]);return;}
  const complete=e.target.closest('[data-complete]');if(complete){finish(complete.dataset.complete);return;}
  if(e.target.closest('[data-save-rosary]')){state.mysteries=[...game.querySelectorAll('[data-mystery]:checked')].map(x=>Number(x.dataset.mystery));if(state.mysteries.length)state.done.rosary=true;persist();render();closeDialog();return;}
- if(e.target.closest('[data-save-journal]')){localStorage.setItem(JOURNAL,$('#aevum-journal-note',game).value);state.done.journal=true;persist();render();closeDialog();return;}
+ if(e.target.closest('[data-open-scripture]')){closeDialog();if(window.KairosScripture)window.KairosScripture.open();return;}\n if(e.target.closest('[data-save-examen]')){const v=$('#aevum-examen-note',game)?.value||'';localStorage.setItem('aevum.spiritual.examen.'+today(),v);state.done.confession=true;persist();render();closeDialog();return;}\n if(e.target.closest('[data-save-journal]')){localStorage.setItem(JOURNAL,$('#aevum-journal-note',game).value);state.done.journal=true;persist();render();closeDialog();return;}
  if(e.target.closest('[data-extra]')){const x=e.target.closest('[data-extra]').dataset.extra;if(!state.extras.includes(x))state.extras.push(x);persist();openExtras();return;}
  const g=e.target.closest('[data-game]');if(g){const action=g.dataset.game;if(action==='close'){closeDialog();return;}if(action==='plan'){openPlan();return;}if(action==='extras'){openExtras();return;}if(action==='journal'){interact('journal');return;}if(action==='home'||action==='exit'){exit();return;}}
  if(e.target.classList.contains('aevum-modal'))closeDialog();
