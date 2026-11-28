@@ -19,7 +19,7 @@ async function init(){
   if (!sceneHost) throw new Error('The Heaven scene container was not found.');
   const THREE = await loadThree();
 
-  sceneHost.innerHTML = '<canvas class="aevum-three-canvas" aria-label="Explore the cathedral in first person"></canvas><div class="cathedral-vignette"></div><div class="cathedral-crosshair">＋</div><div class="cathedral-start"><div class="cathedral-start-card"><span>✦ &nbsp; KAIROS · FOR HEAVEN</span><h2>Enter the sanctuary.</h2><p>Walk slowly. Look around. Find a quiet place to pray.</p><button type="button" data-cathedral-start>ENTER CATHEDRAL</button><small>W A S D to walk · Mouse to look · E to interact · Esc to pause</small></div></div><div class="cathedral-dock"><span>VISIT A PLACE</span><button data-cathedral-zone="altar">✝ Altar</button><button data-cathedral-zone="rosary">✧ Marian Chapel</button><button data-cathedral-zone="bible">▤ Scripture</button><button data-cathedral-zone="journal">✎ Reflection</button><button data-cathedral-zone="confession">☼ Reconciliation</button><button data-cathedral-zone="calendar">◷ Church year</button><button data-cathedral-zone="mass">✝ Holy Mass</button><button data-cathedral-zone="prayer">☼ Prayer</button></div><div class="cathedral-mobile-pad"><button data-cat-move="forward">↑</button><button data-cat-move="left">←</button><button data-cat-move="back">↓</button><button data-cat-move="right">→</button></div><div class="cathedral-status">THE NAVE <span>·</span> A PLACE OF STILLNESS</div>';
+  sceneHost.innerHTML = '<canvas class="aevum-three-canvas" aria-label="Explore the cathedral in first person"></canvas><div class="cathedral-vignette"></div><div class="cathedral-crosshair">＋</div><div class="cathedral-start"><div class="cathedral-start-card"><span>✦ &nbsp; KAIROS · FOR HEAVEN</span><h2>Enter the sanctuary.</h2><p>Walk slowly. Look around. Find a quiet place to pray.</p><button type="button" data-cathedral-start>ENTER CATHEDRAL</button><button type="button" class="cathedral-start-home" data-cathedral-home>← RETURN TO KAIROS HOME</button><small>W A S D to walk · Mouse to look · E to interact · Esc to pause</small></div></div><button type="button" class="cathedral-home" data-cathedral-home aria-label="Return to Kairos Home">⌂ <span>HOME</span></button><div class="cathedral-dock"><span>VISIT A PLACE</span><button data-cathedral-zone="altar">✝ Altar</button><button data-cathedral-zone="rosary">✧ Marian Chapel</button><button data-cathedral-zone="bible">▤ Scripture</button><button data-cathedral-zone="journal">✎ Reflection</button><button data-cathedral-zone="confession">☼ Reconciliation</button><button data-cathedral-zone="calendar">◷ Church year</button><button data-cathedral-zone="mass">✝ Holy Mass</button><button data-cathedral-zone="prayer">☼ Prayer</button></div><div class="cathedral-mobile-pad"><button data-cat-move="forward">↑</button><button data-cat-move="left">←</button><button data-cat-move="back">↓</button><button data-cat-move="right">→</button></div><div class="cathedral-status">THE NAVE <span>·</span> A PLACE OF STILLNESS</div>';
 
   game.querySelectorAll('.aevum-zones,.aevum-player,.aevum-minimap,.aevum-hint').forEach(el => el.style.display='none');
   const canvas=sceneHost.querySelector('canvas');
@@ -394,6 +394,46 @@ async function init(){
       plaque.position.set(faceX,2.43,z);plaque.rotation.y=rotation;world.add(plaque);
     }
   }
+  // Additional biblical paintings fill the upper nave walls and the sanctuary corners.
+  // Michelangelo's Creation of Adam and Leonardo's Last Supper are public-domain works.
+  {
+    const muralUrls=[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f2/f28a94bccca225b4517876526c5b5bc6/960px-Creation_of_Adam.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b4/b47c8a025a862dc428b0c47df8d72cd6/960px-Last_Supper_by_Leonardo_da_Vinci.jpg'
+    ];
+    const muralNames=['THE CREATION OF ADAM','THE LAST SUPPER'];
+    const muralLoader=new THREE.TextureLoader();muralLoader.setCrossOrigin('anonymous');
+    const upperZ=[13,6,-1,-8,-15,-22,-29];
+    for(const side of [-1,1]){
+      upperZ.forEach((z,i)=>{
+        const x=side*7.17,y=6.42;
+        box(.14,1.52,2.36,mats.wood,x,y,z);
+        box(.1,.1,2.42,mats.gold,side*7.08,7.18,z);
+        box(.1,.1,2.42,mats.gold,side*7.08,5.66,z);
+        box(.1,1.56,.1,mats.gold,side*7.08,y,z-1.2);
+        box(.1,1.56,.1,mats.gold,side*7.08,y,z+1.2);
+        const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.16,1.32),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+        panel.position.set(side*7.075,y,z);panel.rotation.y=side<0?Math.PI/2:-Math.PI/2;world.add(panel);
+        const artIndex=(i+(side>0?1:0))%2;
+        muralLoader.load(muralUrls[artIndex],tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos biblical mural unavailable:',e));
+      });
+    }
+    // Large devotional paintings on both sides of the sanctuary apse.
+    for(const [x,url] of [[-4.65,muralUrls[0]],[4.65,muralUrls[1]]]){
+      box(2.55,2.7,.18,mats.gold,x,5.0,-33.62);
+      box(2.38,2.53,.08,mats.wood,x,5.0,-33.5);
+      const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.22,2.37),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+      panel.position.set(x,5.0,-33.43);world.add(panel);
+      muralLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos apse artwork unavailable:',e));
+    }
+    // A final pair of biblical scenes crowns the entrance doors.
+    for(const [x,url] of [[-2.15,muralUrls[1]],[2.15,muralUrls[0]]]){
+      box(1.9,1.42,.14,mats.gold,x,6.25,16.72);
+      const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.68,1.2),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+      panel.position.set(x,6.25,16.62);world.add(panel);
+      muralLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos entrance artwork unavailable:',e));
+    }
+  }
   // Floating devotional interaction markers.
   const hotspot=(id,label,x,y,z,color=0xe4c27d)=>{
     const group=new THREE.Group();group.position.set(x,y,z);world.add(group);
@@ -424,6 +464,8 @@ async function init(){
   const interact=id=>{if(window.AevumSpiritualWalk)window.AevumSpiritualWalk.interact(id);};
   const startWalk=()=>{started=true;start.classList.add('is-hidden');canvas.focus();};
   game.querySelector('[data-cathedral-start]').addEventListener('click',()=>{startWalk();if(innerWidth>760)canvas.requestPointerLock?.();});
+  const returnHome=()=>{started=false;keys.w=keys.a=keys.s=keys.d=false;if(document.pointerLockElement)document.exitPointerLock?.();if(window.AevumSpiritualWalk)window.AevumSpiritualWalk.exit();};
+  game.querySelectorAll('[data-cathedral-home]').forEach(b=>b.addEventListener('click',returnHome));
   canvas.addEventListener('click',()=>{if(started&&innerWidth>760&&!locked)canvas.requestPointerLock?.();});
   document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;});
   document.addEventListener('mousemove',e=>{if(!locked||!started)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.15,Math.min(1.15,pitch-e.movementY*.0018));});
