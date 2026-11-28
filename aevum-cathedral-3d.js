@@ -399,9 +399,10 @@ async function init(){
   {
     const muralUrls=[
       'https://upload.wikimedia.org/wikipedia/commons/thumb/f2/f28a94bccca225b4517876526c5b5bc6/960px-Creation_of_Adam.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b4/b47c8a025a862dc428b0c47df8d72cd6/960px-Last_Supper_by_Leonardo_da_Vinci.jpg'
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b4/b47c8a025a862dc428b0c47df8d72cd6/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/6/60/HeiligHart.jpg'
     ];
-    const muralNames=['THE CREATION OF ADAM','THE LAST SUPPER'];
     const muralLoader=new THREE.TextureLoader();muralLoader.setCrossOrigin('anonymous');
     const upperZ=[9.5,2.5,-4.5,-11.5,-18.5,-25.5,-32.5];
     for(const side of [-1,1]){
@@ -414,7 +415,7 @@ async function init(){
         box(.1,1.56,.1,mats.gold,side*7.08,y,z+1.2);
         const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.16,1.08),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
         panel.position.set(side*7.075,y,z);panel.rotation.y=side<0?Math.PI/2:-Math.PI/2;world.add(panel);
-        const artIndex=(i+(side>0?1:0))%2;
+        const artIndex=(i+(side>0?2:0))%4;
         muralLoader.load(muralUrls[artIndex],tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos biblical mural unavailable:',e));
       });
     }
