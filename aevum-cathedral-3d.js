@@ -121,7 +121,7 @@ async function init(){
     const ceiling=new THREE.Mesh(geo,ceilingMat);ceiling.receiveShadow=false;world.add(ceiling);
     // Complete biblical fresco cycle across the barrel vault: Gaudenzio Ferrari, 1513.
     const vaultFrescoLoader=new THREE.TextureLoader();vaultFrescoLoader.setCrossOrigin('anonymous');
-    vaultFrescoLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{
+    vaultFrescoLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6750e740f89cc3d12982d1d6adff10ce/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{
       tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;ceilingMat.map=tex;ceilingMat.needsUpdate=true;
     },undefined,error=>console.warn('Kairos ceiling fresco unavailable:',error));
   }
@@ -336,9 +336,9 @@ async function init(){
   // Saint Joseph photo by Yair-haklai (CC BY-SA 4.0); Saint Francis by Romainbehar (CC0 1.0).
   const photoLoader=new THREE.TextureLoader();photoLoader.setCrossOrigin('anonymous');
   const saintPhotos=[
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/St.antony_statue_in_avadi_church.jpg/960px-St.antony_statue_in_avadi_church.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d9c3768a84a72d1daacce70e59a5c4f/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24bb3685b52f3eaaf138f9d755610c3f/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f354a30dafa61b60918109c78f9fbdbf/St.antony_statue_in_avadi_church.jpg/960px-St.antony_statue_in_avadi_church.jpg',
     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg'
   ];  const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
@@ -369,7 +369,7 @@ async function init(){
     const zLeft=[13,6,-1,-8,-15,-22,-29],zRight=[-29,-22,-15,-8,-1,6,13];
     const stationLoader=new THREE.TextureLoader();stationLoader.setCrossOrigin('anonymous');
     const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
-    const hashes=['d5','fe','22','f1','a2','d8','54','ae','1f','6b','b7','e7','ca','25'];
+    const hashes=['d59a3d23694c5fafe4d1034edc45357d','fedc8e451d550ad62926473a953592ab','224da1ba5bed35067da5881b3f15adf3','f1ceecbd81a29ec0d2e504492b206825','a27c2dbe3d7833bfd5f4797372b1f379','d8589d43a569bb6af575a273bd05f081','545960bfb8f012ee6caada441b9e4abf','ae2e48525ad31a483440ca664be29ae2','1fe48f484f950f205061d3a3c673bd26','6bf7025316a2e2695acbe664c480750a','b789fc19eb75694750f68cfc55d48d87','e7b6b3b3f4f10d26e1bd1c81763248ab','ca2c1d939c81dba747e6ea62089517c4','25f6a16c56422564eb0a140a0833a1d7'];
     for(let i=0;i<14;i++){
       const side=i<7?-1:1,slot=i<7?i:i-7,z=side<0?zLeft[slot]:zRight[slot];
       const x=side*7.08,faceX=side*6.985,rotation=side<0?Math.PI/2:-Math.PI/2;
@@ -398,8 +398,8 @@ async function init(){
   // Michelangelo's Creation of Adam and Leonardo's Last Supper are public-domain works.
   {
     const muralUrls=[
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Michelangelo%2C_The_Creation_of_Adam.jpg/960px-Michelangelo%2C_The_Creation_of_Adam.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Last_Supper_by_Leonardo_da_Vinci.jpg/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f636713c4e83e5a69a84f8a0760f058c/Michelangelo%2C_The_Creation_of_Adam.jpg/960px-Michelangelo%2C_The_Creation_of_Adam.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b47c8a025a862dc428b0c47df8d72cd6/Last_Supper_by_Leonardo_da_Vinci.jpg/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/6/60/HeiligHart.jpg'
     ];
