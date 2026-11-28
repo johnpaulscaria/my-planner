@@ -398,12 +398,17 @@ async function init(){
   // Michelangelo's Creation of Adam and Leonardo's Last Supper are public-domain works.
   {
     const muralUrls=[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f2/f28a94bccca225b4517876526c5b5bc6/960px-Creation_of_Adam.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b4/b47c8a025a862dc428b0c47df8d72cd6/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Michelangelo%2C_The_Creation_of_Adam.jpg/960px-Michelangelo%2C_The_Creation_of_Adam.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Last_Supper_by_Leonardo_da_Vinci.jpg/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/6/60/HeiligHart.jpg'
     ];
     const muralLoader=new THREE.TextureLoader();muralLoader.setCrossOrigin('anonymous');
+    const applyMural=(panel,tex)=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.color.set(0xffffff);panel.material.needsUpdate=true;};
+    const loadMural=(url,panel)=>muralLoader.load(url,tex=>applyMural(panel,tex),undefined,err=>{
+      console.warn('Kairos mural source failed; loading the fresco fallback:',url,err);
+      muralLoader.load(muralUrls[2],tex=>applyMural(panel,tex),undefined,err2=>console.warn('Kairos mural fallback unavailable:',err2));
+    });
     const upperZ=[9.5,2.5,-4.5,-11.5,-18.5,-25.5,-32.5];
     for(const side of [-1,1]){
       upperZ.forEach((z,i)=>{
@@ -416,7 +421,7 @@ async function init(){
         const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.16,1.08),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
         panel.position.set(side*7.075,y,z);panel.rotation.y=side<0?Math.PI/2:-Math.PI/2;world.add(panel);
         const artIndex=(i+(side>0?2:0))%4;
-        muralLoader.load(muralUrls[artIndex],tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos biblical mural unavailable:',e));
+        loadMural(muralUrls[artIndex],panel);
       });
     }
     // Large devotional paintings on both sides of the sanctuary apse.
@@ -425,14 +430,14 @@ async function init(){
       box(2.38,2.53,.08,mats.wood,x,5.0,-33.5);
       const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.22,2.37),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
       panel.position.set(x,5.0,-33.43);world.add(panel);
-      muralLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos apse artwork unavailable:',e));
+      loadMural(url,panel);
     }
     // A final pair of biblical scenes crowns the entrance doors.
     for(const [x,url] of [[-2.15,muralUrls[1]],[2.15,muralUrls[0]]]){
       box(1.9,1.42,.14,mats.gold,x,6.25,16.72);
       const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.68,1.2),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
       panel.position.set(x,6.25,16.62);world.add(panel);
-      muralLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos entrance artwork unavailable:',e));
+      loadMural(url,panel);
     }
   }
   // Floating devotional interaction markers.
