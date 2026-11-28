@@ -25,12 +25,11 @@ async function init(){
   const canvas=sceneHost.querySelector('canvas');
   canvas.tabIndex=0;
   let renderer;
-  try { renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); }
+  try { renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'}); }
   catch (error) { throw new Error('This browser or device could not create a WebGL graphics context. Enable hardware acceleration or try a current Chrome/Edge browser. ' + (error?.message || '')); }
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.3));
   renderer.setSize(sceneHost.clientWidth,sceneHost.clientHeight,false);
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=false;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.15;
@@ -56,11 +55,11 @@ async function init(){
     glassAmber:new THREE.MeshStandardMaterial({color:0xb47b36,emissive:0x754315,emissiveIntensity:.55,roughness:.3}),
     glow:new THREE.MeshBasicMaterial({color:0xffd58a})
   };
-  const add=(geo,mat,x,y,z,parent=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
+  const add=(geo,mat,x,y,z,parent=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=false;m.receiveShadow=false;parent.add(m);return m;};
   const box=(w,h,d,mat,x,y,z,parent=world)=>add(new THREE.BoxGeometry(w,h,d),mat,x,y,z,parent);
   const cylinder=(rt,rb,h,mat,x,y,z,parent=world,segments=12)=>add(new THREE.CylinderGeometry(rt,rb,h,segments),mat,x,y,z,parent);
   const ambient=new THREE.HemisphereLight(0xd7d0c2,0x302015,1.0);world.add(ambient);
-  const sun=new THREE.DirectionalLight(0xffd9a0,2.15);sun.position.set(-8,15,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);world.add(sun);
+  const sun=new THREE.DirectionalLight(0xffd9a0,2.15);sun.position.set(-8,15,5);sun.castShadow=false;world.add(sun);
   const altarLight=new THREE.PointLight(0xffc77a,38,22,2);altarLight.position.set(0,3.5,-21);world.add(altarLight);
 
   // Long nave, side aisles and a raised sanctuary.
@@ -165,7 +164,7 @@ async function init(){
   for(let x of [-1.7,-.85,.85,1.7]){
     cylinder(.09,.1,.8,mats.ivory,x,2.5,-27.9);
     const flame=add(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0xffc36b}),x,2.95,-27.9);
-    const light=new THREE.PointLight(0xffb95f,3.5,5,2);light.position.set(x,3,-27.8);world.add(light);flames.push(light);
+    
   }
   // Framed Sacred Heart of Jesus above the sanctuary.
   // N. Currier, 1848; public-domain image from the Library of Congress.
@@ -195,7 +194,7 @@ async function init(){
   for(const x of [-1.52,1.52]){
     cylinder(.07,.08,.46,mats.ivory,x,1.43,-27.3,world,18);
     add(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:0xffc36b}),x,1.69,-27.3);
-    const light=new THREE.PointLight(0xffc16d,1.2,3,2);light.position.set(x,1.8,-27.3);world.add(light);
+    
   }
   for(const x of [-1.85,1.85]){
     cylinder(.13,.16,.22,mats.gold,x,1.3,-26.55,world,16);
@@ -240,7 +239,7 @@ async function init(){
   for(const z of [-17.48,-16.52]){
     cylinder(.055,.065,.42,mats.ivory,-5.25,.24,z,world,12);
     const flame=add(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0xffc36b}),-5.25,.49,z);
-    const candleLight=new THREE.PointLight(0xffb95f,.55,2.4,2);candleLight.position.set(-5.15,.55,z);world.add(candleLight);
+    
   }
   // Lectern and open Bible.
   const lectern=box(.95,.18,.75,mats.woodLight,5.25,1.2,-17);
@@ -345,7 +344,7 @@ async function init(){
     const photo=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.65),new THREE.MeshBasicMaterial({color:0xddd0bb,side:THREE.DoubleSide}));
     photo.position.set(0,2.02,.16);g.add(photo);
     photoLoader.load(saintPhotos[index%saintPhotos.length],tex=>{tex.colorSpace=THREE.SRGBColorSpace;photo.material.map=tex;photo.material.color.set(0xffffff);photo.material.needsUpdate=true;},undefined,e=>console.warn('Kairos saint photograph unavailable:',e));
-    const nicheLight=new THREE.PointLight(0xffd49a,1.6,5,2);nicheLight.position.set(x+(x<0?.5:-.5),3.1,z+1.1);world.add(nicheLight);
+    
   };
   makeSaint(-5.8,10,0x40516d,0,0);
   makeSaint(5.8,10,0x633d36,1,1);
@@ -372,7 +371,7 @@ async function init(){
   ];
   points.forEach(p=>hotspot(...p));
   // Floating dust in warm shafts of light.
-  const dustGeo=new THREE.BufferGeometry(),dustCount=360,dustPos=new Float32Array(dustCount*3);
+  const dustGeo=new THREE.BufferGeometry(),dustCount=100,dustPos=new Float32Array(dustCount*3);
   for(let i=0;i<dustCount;i++){dustPos[i*3]=(Math.random()-.5)*13;dustPos[i*3+1]=Math.random()*9;dustPos[i*3+2]=-30+Math.random()*47;}
   dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
   const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xf2d7a4,size:.035,transparent:true,opacity:.48}));world.add(dust);
@@ -396,8 +395,12 @@ async function init(){
   function resize(){const w=sceneHost.clientWidth,h=sceneHost.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(sceneHost);
   const forward=new THREE.Vector3(),right=new THREE.Vector3(),move=new THREE.Vector3();
-  function animate(){
+  let lastFrame=0;
+  function animate(now=0){
     requestAnimationFrame(animate);
+    if(now-lastFrame<33)return;
+    lastFrame=now;
+    if(game.hidden)return;
     const dt=Math.min(clock.getDelta(),.04);
     if(started&&!game.hidden){
       camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
