@@ -85,6 +85,27 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     }
     box(15,.16,.2,mats.darkStone,0,7.8,z);
   }
+  // A continuous barrel-vault ceiling above the nave, with a raised crown.
+  {
+    const verts=[],indices=[],nx=36,nz=100;
+    for(let iz=0;iz<=nz;iz++){
+      const z=17-(iz/nz)*52;
+      for(let ix=0;ix<=nx;ix++){
+        const x=-7.45+(ix/nx)*14.9;
+        const y=7.55+2.45*(1-Math.pow(x/7.45,2));
+        verts.push(x,y,z);
+      }
+    }
+    for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){
+      const a=iz*(nx+1)+ix,b=a+1,c=a+(nx+1),d=c+1;
+      indices.push(a,c,b,b,c,d);
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+    geo.setIndex(indices);geo.computeVertexNormals();
+    const ceiling=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x514638,roughness:.96,side:THREE.DoubleSide}));
+    ceiling.receiveShadow=true;world.add(ceiling);
+  }
   // Far apse and sanctuary.
   box(15,7,.5,mats.stone,0,3.5,-34);
   box(12,.45,8,mats.woodLight,0,.02,-25);
@@ -196,7 +217,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));move.set(0,0,0);
       if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);
       if(move.lengthSq()){move.normalize().multiplyScalar(dt*4.2);camera.position.add(move);}
-      camera.position.x=THREE.MathUtils.clamp(camera.position.x,-6.5,6.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15.5,15.5);camera.position.y=1.68;
+      camera.position.x=THREE.MathUtils.clamp(camera.position.x,-6.5,6.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-31.5,15.5);camera.position.y=1.68;
       flames.forEach((l,i)=>l.intensity=3.2+Math.sin(clock.elapsedTime*5+i*1.7)*.55);
       dust.rotation.y=clock.elapsedTime*.012;
     }
