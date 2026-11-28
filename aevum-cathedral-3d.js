@@ -189,10 +189,28 @@ async function init(){
   box(4.9,.2,.55,mats.gold,0,5.1,17);
   for(let x of [-2.4,2.4])box(.18,5,.6,mats.gold,x,2.5,17);
   // Marian chapel on left, Scripture lectern on right, reflection alcove.
-  const mary=cylinder(.2,.28,1.8,mats.ivory,-5.4,1,-17);
-  const maryBody=add(new THREE.SphereGeometry(.48,18,16),new THREE.MeshStandardMaterial({color:0x536b7b,roughness:.7}),-5.4,2.25,-17);
-  const maryHead=add(new THREE.SphereGeometry(.2,16,12),mats.ivory,-5.4,2.9,-17);
-  const maryHalo=add(new THREE.TorusGeometry(.36,.035,8,36),mats.gold,-5.4,3.0,-17);maryHalo.rotation.y=Math.PI/2;
+  // Marian chapel: a real, high-resolution photograph replaces the placeholder figure.
+  // Source: HenryPho17, Wikimedia Commons, CC0 1.0.
+  const maryPhoto='https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Statue_of_Mary%2C_the_Blessed_Virgin.jpg/960px-Statue_of_Mary%2C_the_Blessed_Virgin.jpg';
+  box(.18,3.55,2.05,mats.wood,-5.78,2.78,-17);
+  box(.13,.12,2.15,mats.gold,-5.65,4.56,-17);
+  box(.13,.12,2.15,mats.gold,-5.65,1.00,-17);
+  box(.13,3.65,.12,mats.gold,-5.65,2.78,-18.02);
+  box(.13,3.65,.12,mats.gold,-5.65,2.78,-15.98);
+  const maryLoader=new THREE.TextureLoader();
+  maryLoader.setCrossOrigin('anonymous');
+  maryLoader.load(maryPhoto,texture=>{
+    texture.colorSpace=THREE.SRGBColorSpace;
+    const portrait=add(new THREE.PlaneGeometry(1.68,2.98),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}),-5.56,2.78,-17);
+    portrait.rotation.y=Math.PI/2;
+    portrait.castShadow=false;portrait.receiveShadow=false;
+  },undefined,error=>console.warn('Kairos: Marian chapel photograph could not be loaded:',error));
+  // Two small votive candles beneath the image.
+  for(const z of [-17.48,-16.52]){
+    cylinder(.055,.065,.42,mats.ivory,-5.25,.24,z,world,12);
+    const flame=add(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0xffc36b}),-5.25,.49,z);
+    const candleLight=new THREE.PointLight(0xffb95f,.55,2.4,2);candleLight.position.set(-5.15,.55,z);world.add(candleLight);
+  }
   // Lectern and open Bible.
   const lectern=box(.95,.18,.75,mats.woodLight,5.25,1.2,-17);
   box(.18,1.15,.18,mats.wood,5.25,.62,-17);
@@ -326,7 +344,7 @@ async function init(){
   canvas.addEventListener('touchstart',e=>{if(e.touches.length){touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};}},{passive:true});
   canvas.addEventListener('touchmove',e=>{if(!started||!touchStart||!e.touches.length)return;const t=e.touches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;yaw-=dx*.004;pitch=Math.max(-1.1,Math.min(1.1,pitch-dy*.003));touchStart={x:t.clientX,y:t.clientY};},{passive:true});
   canvas.addEventListener('touchend',()=>touchStart=null);
-  game.querySelectorAll('[data-cathedral-zone]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.cathedralZone;const map={altar:[0,1.68,-25],rosary:[-3.8,1.68,-14],bible:[3.7,1.68,-14],journal:[3.6,1.68,-3],confession:[-3.6,1.68,-3],calendar:[0,1.68,5]};const pos=map[id];if(pos){camera.position.set(...pos);yaw=id==='altar'?0:id==='rosary'?-Math.PI/2:id==='bible'?Math.PI/2:0;pitch=0;}interact(id);}));
+  game.querySelectorAll('[data-cathedral-zone]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.cathedralZone;const map={altar:[0,1.68,-25],rosary:[-3.8,1.68,-14],bible:[3.7,1.68,-14],journal:[3.6,1.68,-3],confession:[-3.6,1.68,-3],calendar:[0,1.68,5]};const pos=map[id];if(pos){camera.position.set(...pos);yaw=id==='altar'?0:id==='rosary'?Math.PI/2:id==='bible'?Math.PI/2:0;pitch=0;}interact(id);}));
   game.querySelectorAll('[data-cat-move]').forEach(b=>{const k={forward:'w',back:'s',left:'a',right:'d'}[b.dataset.catMove];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
 
   function resize(){const w=sceneHost.clientWidth,h=sceneHost.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
