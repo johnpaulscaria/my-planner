@@ -121,7 +121,7 @@ async function init(){
     const ceiling=new THREE.Mesh(geo,ceilingMat);ceiling.receiveShadow=false;world.add(ceiling);
     // Complete biblical fresco cycle across the barrel vault: Gaudenzio Ferrari, 1513.
     const vaultFrescoLoader=new THREE.TextureLoader();vaultFrescoLoader.setCrossOrigin('anonymous');
-    vaultFrescoLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6750e740f89cc3d12982d1d6adff10ce/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{
+    vaultFrescoLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{
       tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;ceilingMat.map=tex;ceilingMat.needsUpdate=true;
     },undefined,error=>console.warn('Kairos ceiling fresco unavailable:',error));
   }
@@ -191,7 +191,7 @@ async function init(){
   const altarBible=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.72),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
   altarBible.rotation.x=-Math.PI/2;altarBible.position.set(.9,1.245,-27.05);world.add(altarBible);
   const bt=new THREE.TextureLoader();bt.setCrossOrigin('anonymous');
-  bt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb4546eefc8f10d68f482cd752c568da/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;altarBible.material.map=t;altarBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos altar Bible image unavailable:',e));
+  bt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;altarBible.material.map=t;altarBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos altar Bible image unavailable:',e));
   const chaliceMat=new THREE.MeshStandardMaterial({color:0xc9a34f,metalness:.82,roughness:.22});
   cylinder(.13,.19,.07,chaliceMat,-.85,1.29,-27.05,world,24);
   cylinder(.045,.06,.36,chaliceMat,-.85,1.48,-27.05,world,20);
@@ -227,7 +227,7 @@ async function init(){
   // Marian chapel on left, Scripture lectern on right, reflection alcove.
   // Marian chapel: a real, high-resolution photograph replaces the placeholder figure.
   // Source: HenryPho17, Wikimedia Commons, CC0 1.0.
-  const maryPhoto='https://upload.wikimedia.org/wikipedia/commons/thumb/1/179c3a30c33f0a8289382665a0f79fda/Statue_of_Mary%2C_the_Blessed_Virgin.jpg/960px-Statue_of_Mary%2C_the_Blessed_Virgin.jpg';
+  const maryPhoto='https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Statue_of_Mary%2C_the_Blessed_Virgin.jpg/960px-Statue_of_Mary%2C_the_Blessed_Virgin.jpg';
   box(.18,3.55,2.05,mats.wood,-5.78,2.78,-17);
   box(.13,.12,2.15,mats.gold,-5.65,4.56,-17);
   box(.13,.12,2.15,mats.gold,-5.65,1.00,-17);
@@ -255,7 +255,7 @@ async function init(){
   const lecternBible=new THREE.Mesh(new THREE.PlaneGeometry(.66,.48),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
   lecternBible.rotation.x=-Math.PI/2+.18;lecternBible.position.set(5.25,1.405,-17);world.add(lecternBible);
   const lbt=new THREE.TextureLoader();lbt.setCrossOrigin('anonymous');
-  lbt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb4546eefc8f10d68f482cd752c568da/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;lecternBible.material.map=t;lecternBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos lectern Bible image unavailable:',e));
+  lbt.load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bible-open.jpg/960px-Bible-open.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;lecternBible.material.map=t;lecternBible.material.needsUpdate=true;},undefined,e=>console.warn('Kairos lectern Bible image unavailable:',e));
   box(.025,.12,.48,mats.gold,5.25,1.39,-17);
   // Confessional and writing desk.
   box(1.9,2.8,.8,mats.wood,-5.2,1.4,-5);
@@ -336,10 +336,10 @@ async function init(){
   // Saint Joseph photo by Yair-haklai (CC BY-SA 4.0); Saint Francis by Romainbehar (CC0 1.0).
   const photoLoader=new THREE.TextureLoader();photoLoader.setCrossOrigin('anonymous');
   const saintPhotos=[
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d9c3768a84a72d1daacce70e59a5c4f/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24bb3685b52f3eaaf138f9d755610c3f/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f354a30dafa61b60918109c78f9fbdbf/St.antony_statue_in_avadi_church.jpg/960px-St.antony_statue_in_avadi_church.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d9c3768a84a72d1daacce70e59a5c4f/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg'
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/St.antony_statue_in_avadi_church.jpg/960px-St.antony_statue_in_avadi_church.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg'
   ];  const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
     box(1.45,.52,1.15,mats.darkStone,x,.02,z);
@@ -369,7 +369,7 @@ async function init(){
     const zLeft=[13,6,-1,-8,-15,-22,-29],zRight=[-29,-22,-15,-8,-1,6,13];
     const stationLoader=new THREE.TextureLoader();stationLoader.setCrossOrigin('anonymous');
     const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
-    const hashes=['d59a3d23694c5fafe4d1034edc45357d','fedc8e451d550ad62926473a953592ab','224da1ba5bed35067da5881b3f15adf3','f1ceecbd81a29ec0d2e504492b206825','a27c2dbe3d7833bfd5f4797372b1f379','d8589d43a569bb6af575a273bd05f081','545960bfb8f012ee6caada441b9e4abf','ae2e48525ad31a483440ca664be29ae2','1fe48f484f950f205061d3a3c673bd26','6bf7025316a2e2695acbe664c480750a','b789fc19eb75694750f68cfc55d48d87','e7b6b3b3f4f10d26e1bd1c81763248ab','ca2c1d939c81dba747e6ea62089517c4','25f6a16c56422564eb0a140a0833a1d7'];
+    const hashes=['d5','fe','22','f1','a2','d8','54','ae','1f','6b','b7','e7','ca','25'];
     for(let i=0;i<14;i++){
       const side=i<7?-1:1,slot=i<7?i:i-7,z=side<0?zLeft[slot]:zRight[slot];
       const x=side*7.08,faceX=side*6.985,rotation=side<0?Math.PI/2:-Math.PI/2;
@@ -384,7 +384,7 @@ async function init(){
       const filename="St._Mary's_Cathedral_-_Sydney_-_Painting_-_"+num+".jpg";
       const hash=hashes[fileNo-1];
       const url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+hash[0]+'/'+hash+'/'+filename+'/420px-'+filename;
-      stationLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;},undefined,error=>{console.warn('Kairos Station '+(i+1)+' image unavailable; using biblical fresco fallback:',error);stationLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6750e740f89cc3d12982d1d6adff10ce/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{tex.colorSpace=THREE.SRGBColorSpace;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;});});
+      stationLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;},undefined,error=>{console.warn('Kairos Station '+(i+1)+' image unavailable; using biblical fresco fallback:',error);stationLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{tex.colorSpace=THREE.SRGBColorSpace;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;});});
       const c=document.createElement('canvas');c.width=512;c.height=128;
       const ctx=c.getContext('2d');ctx.fillStyle='#3b2418';ctx.fillRect(0,0,512,128);
       ctx.strokeStyle='#d0ad68';ctx.lineWidth=7;ctx.strokeRect(8,8,496,112);
@@ -398,9 +398,9 @@ async function init(){
   // Michelangelo's Creation of Adam and Leonardo's Last Supper are public-domain works.
   {
     const muralUrls=[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f636713c4e83e5a69a84f8a0760f058c/Michelangelo%2C_The_Creation_of_Adam.jpg/960px-Michelangelo%2C_The_Creation_of_Adam.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b47c8a025a862dc428b0c47df8d72cd6/Last_Supper_by_Leonardo_da_Vinci.jpg/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6750e740f89cc3d12982d1d6adff10ce/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Michelangelo%2C_The_Creation_of_Adam.jpg/960px-Michelangelo%2C_The_Creation_of_Adam.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Last_Supper_by_Leonardo_da_Vinci.jpg/960px-Last_Supper_by_Leonardo_da_Vinci.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/6/60/HeiligHart.jpg'
     ];
     const muralLoader=new THREE.TextureLoader();muralLoader.setCrossOrigin('anonymous');
