@@ -227,7 +227,7 @@ async function init(){
   // Marian chapel on left, Scripture lectern on right, reflection alcove.
   // Marian chapel: a real, high-resolution photograph replaces the placeholder figure.
   // Source: HenryPho17, Wikimedia Commons, CC0 1.0.
-  const maryPhoto='https://thumb.wikimedia.org/wikipedia/commons/thumb/1/179c3a30c33f0a8289382665a0f79fda/Statue_of_Mary%2C_the_Blessed_Virgin.jpg/960px-Statue_of_Mary%2C_the_Blessed_Virgin.jpg';
+  const maryPhoto='https://upload.wikimedia.org/wikipedia/commons/thumb/1/179c3a30c33f0a8289382665a0f79fda/Statue_of_Mary%2C_the_Blessed_Virgin.jpg/960px-Statue_of_Mary%2C_the_Blessed_Virgin.jpg';
   box(.18,3.55,2.05,mats.wood,-5.78,2.78,-17);
   box(.13,.12,2.15,mats.gold,-5.65,4.56,-17);
   box(.13,.12,2.15,mats.gold,-5.65,1.00,-17);
