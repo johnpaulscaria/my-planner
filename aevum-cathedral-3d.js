@@ -4,14 +4,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function init(){
   const game = document.getElementById('aevum-spiritual-game');
   if (!game || game.dataset.cathedral3d === 'ready') return false;
-  game.dataset.cathedral3d = 'ready';
   const sceneHost = game.querySelector('.aevum-scene');
-  if (!sceneHost) return;
+  if (!sceneHost) return false;
 
   sceneHost.innerHTML = '<canvas class="aevum-three-canvas" aria-label="Explore the cathedral in first person"></canvas><div class="cathedral-vignette"></div><div class="cathedral-crosshair">＋</div><div class="cathedral-start"><div class="cathedral-start-card"><span>✦ &nbsp; KAIROS · FOR HEAVEN</span><h2>Enter the sanctuary.</h2><p>Walk slowly. Look around. Find a quiet place to pray.</p><button type="button" data-cathedral-start>ENTER CATHEDRAL</button><small>W A S D to walk · Mouse to look · E to interact · Esc to pause</small></div></div><div class="cathedral-dock"><span>VISIT A PLACE</span><button data-cathedral-zone="altar">✝ Altar</button><button data-cathedral-zone="rosary">✧ Marian Chapel</button><button data-cathedral-zone="bible">▤ Scripture</button><button data-cathedral-zone="journal">✎ Reflection</button><button data-cathedral-zone="confession">☼ Reconciliation</button><button data-cathedral-zone="calendar">◷ Church year</button><button data-cathedral-zone="mass">✝ Holy Mass</button><button data-cathedral-zone="prayer">☼ Prayer</button></div><div class="cathedral-mobile-pad"><button data-cat-move="forward">↑</button><button data-cat-move="left">←</button><button data-cat-move="back">↓</button><button data-cat-move="right">→</button></div><div class="cathedral-status">THE NAVE <span>·</span> A PLACE OF STILLNESS</div>';
 
   game.querySelectorAll('.aevum-zones,.aevum-player,.aevum-minimap,.aevum-hint').forEach(el => el.style.display='none');
-  const canvas=sceneHost.querySelector('canvas');\n  canvas.tabIndex=0;
+  const canvas=sceneHost.querySelector('canvas');
+  canvas.tabIndex=0;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
   renderer.setSize(sceneHost.clientWidth,sceneHost.clientHeight,false);
@@ -225,6 +225,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   }
   animate();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(keys).forEach(k=>keys[k]=false);});
+  game.dataset.cathedral3d = 'ready';
   return true;
  }
  if(!init()){const observer=new MutationObserver(()=>{if(init())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}
