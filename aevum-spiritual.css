@@ -126,3 +126,43 @@
 .liturgical-seasons span{color:#d1c0a1;font:12px Arial,sans-serif}
 .liturgical-note{font-size:11px!important;color:#bca989!important;border-top:1px solid #c5a16b33;padding-top:10px}
 @media(max-width:560px){.liturgical-seasons b{min-width:98px}.liturgical-seasons span{font-size:11px}}
+
+
+/* First-person 3D cathedral — For Heaven only */
+#aevum-spiritual-game .aevum-scene{overflow:hidden;background:#100d0a!important;filter:none!important}
+#aevum-spiritual-game .aevum-three-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#aevum-spiritual-game .cathedral-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08060466,transparent 22%,transparent 78%,#08060455),linear-gradient(0deg,#08060477,transparent 28%,#08060422);box-shadow:inset 0 0 130px #08060488}
+#aevum-spiritual-game .cathedral-crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f2d8a8aa;font:18px Georgia;pointer-events:none;text-shadow:0 1px 5px #000}
+#aevum-spiritual-game .cathedral-start{position:absolute;z-index:12;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#08060488,#08060444),linear-gradient(0deg,#08060499,transparent);transition:opacity .5s,visibility .5s}
+#aevum-spiritual-game .cathedral-start.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#aevum-spiritual-game .cathedral-start-card{width:min(440px,calc(100% - 36px));padding:34px 34px 28px;text-align:center;background:linear-gradient(145deg,#211a12ed,#100d0bed);border:1px solid #d0ad6c88;box-shadow:0 24px 90px #000a;backdrop-filter:blur(12px)}
+#aevum-spiritual-game .cathedral-start-card>span{font:700 9px Arial;letter-spacing:.2em;color:#d8ba80}
+#aevum-spiritual-game .cathedral-start-card h2{font:normal clamp(30px,5vw,42px) Georgia;color:#f6e7cb;margin:20px 0 8px}
+#aevum-spiritual-game .cathedral-start-card p{font:14px/1.7 Georgia;color:#d0c0a4}
+#aevum-spiritual-game .cathedral-start-card button{margin:18px 0 13px;padding:13px 24px;background:#c5a16a;border:1px solid #e4c58d;color:#20170d;font:700 10px Arial;letter-spacing:.16em;cursor:pointer}
+#aevum-spiritual-game .cathedral-start-card small{display:block;color:#b9a98e;font:10px/1.6 Arial}
+#aevum-spiritual-game .cathedral-dock{position:absolute;z-index:9;left:215px;right:190px;bottom:20px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;pointer-events:none}
+#aevum-spiritual-game .cathedral-dock span{font:700 9px Arial;letter-spacing:.16em;color:#d5bd91;margin-right:4px}
+#aevum-spiritual-game .cathedral-dock button{pointer-events:auto;padding:9px 12px;border:1px solid #d0ad6c77;border-radius:3px;background:#120e0bdc;color:#f4e2c1;font:11px Georgia;cursor:pointer;backdrop-filter:blur(8px)}
+#aevum-spiritual-game .cathedral-dock button:hover{background:#c5a16a;color:#21170d}
+#aevum-spiritual-game .cathedral-status{position:absolute;z-index:5;left:215px;top:24px;color:#f0dfc0;font:700 9px Arial;letter-spacing:.2em;text-shadow:0 2px 8px #000}
+#aevum-spiritual-game .cathedral-status span{color:#d6b475;padding:0 5px}
+#aevum-spiritual-game .cathedral-mobile-pad{display:none}
+@media(max-width:850px){
+ #aevum-spiritual-game .cathedral-dock{left:76px;right:10px;bottom:12px;gap:5px}
+ #aevum-spiritual-game .cathedral-dock span{display:none}
+ #aevum-spiritual-game .cathedral-dock button{font-size:10px;padding:8px 9px}
+ #aevum-spiritual-game .cathedral-status{left:78px;top:17px}
+}
+@media(max-width:560px){
+ #aevum-spiritual-game .cathedral-dock{left:138px;right:8px;bottom:10px;justify-content:flex-end}
+ #aevum-spiritual-game .cathedral-dock button{padding:7px 8px;font-size:9px}
+ #aevum-spiritual-game .cathedral-start-card{padding:25px 20px}
+ #aevum-spiritual-game .cathedral-status{left:140px;top:14px;font-size:8px}
+ #aevum-spiritual-game .cathedral-mobile-pad{display:grid;position:absolute;z-index:11;left:142px;bottom:78px;grid-template-columns:repeat(3,38px);gap:4px}
+ #aevum-spiritual-game .cathedral-mobile-pad button{width:38px;height:36px;border:1px solid #d0ad6c99;border-radius:4px;background:#100d0bdc;color:#f4dfb7;font-size:16px;touch-action:none}
+ #aevum-spiritual-game .cathedral-mobile-pad button:first-child{grid-column:2}
+ #aevum-spiritual-game .cathedral-mobile-pad button:nth-child(2){grid-column:1;grid-row:2}
+ #aevum-spiritual-game .cathedral-mobile-pad button:nth-child(3){grid-column:2;grid-row:2}
+ #aevum-spiritual-game .cathedral-mobile-pad button:nth-child(4){grid-column:3;grid-row:2}
+}
