@@ -92,3 +92,25 @@
 @media(max-width:560px){.aevum-object{width:78px}.object-art{width:58px;height:52px}.object-caption{padding:4px;font-size:9px}.object-caption small{display:none}.object-prompt{font-size:7px}.aevum-title{top:12px;left:145px;right:12px}.aevum-title h1{font-size:26px}.aevum-plan{top:68px;right:9px;width:190px;padding:10px}.aevum-sidebar{width:132px;padding:16px 9px}.aevum-hint{left:145px;bottom:16px;font-size:9px}.aevum-quick{left:145px;bottom:56px}.aevum-player{height:80px}}
 
 .aevum-devotion-image{height:170px;margin:0 0 18px;border:1px solid #c8a86d;background-size:cover;background-position:center 48%;box-shadow:0 8px 22px #0006}.aevum-dialog h3{margin:18px 0 7px;color:#e0c58f;font:16px Georgia,serif}.aevum-dialog p{line-height:1.75}.aevum-dialog .rosary-today{max-height:none}@media(max-width:600px){.aevum-devotion-image{height:125px}}
+
+/* Cathedral expansion: altar, reconciliation, reflection and liturgical year */
+.altar-object .object-art{width:clamp(84px,9vw,122px);height:clamp(72px,8vw,106px);background:linear-gradient(180deg,#ead6aa,#9a7440 22%,#3d2817 24%,#21160e);border:2px solid #d6b477}
+.altar-object .object-art:before{inset:10px 16px 18px;border:1px solid #f2dfb8;background:linear-gradient(90deg,#f7e9c8,#c4a574)}
+.altar-object .object-art i{color:#fff0c9;font-size:30px}
+.confessional .object-art{background:linear-gradient(90deg,#28180f,#76502d 48%,#24160e);border:2px solid #c5a16b}
+.confessional .object-art:before{inset:7px 25% 7px;border:2px solid #d6b477;background:repeating-linear-gradient(90deg,#28180f 0 5px,#9d7848 6px 7px)}
+.calendar-object .object-art{background:linear-gradient(145deg,#344536,#18251b);border-color:#c8b27d}
+.calendar-object .object-art:before{inset:10px;border:1px solid #e6d2a2;background:repeating-linear-gradient(0deg,transparent 0 9px,#e6d2a244 10px 11px)}
+.examen-prompt{align-items:flex-start!important;padding:9px 10px;border:1px solid #b89a6a33;border-radius:6px;background:#ffffff08}
+.examen-prompt input{accent-color:#c8a35f;flex:none}
+.liturgical-seasons{display:grid;gap:7px;margin:14px 0}
+.liturgical-seasons article{display:flex;gap:12px;align-items:center;padding:10px 12px;background:#ffffff09;border:1px solid #c5a16b44;border-radius:6px}
+.liturgical-seasons b{min-width:118px;color:#f1d49d;font:14px Georgia,serif}
+.liturgical-seasons span{color:#d1c0a1;font:12px Arial,sans-serif}
+.liturgical-note{font-size:11px!important;color:#bca989!important;border-top:1px solid #c5a16b33;padding-top:10px}
+.altar-devotion-image{background-image:linear-gradient(#17100a22,#17100a22),url('https://images.unsplash.com/photo-1548625361-58a9b86aa83f?auto=format&fit=crop&w=1200&q=85')}
+.reflection-devotion-image{background-image:url('https://images.unsplash.com/photo-1455390582262-044c1f5b6e7b?auto=format&fit=crop&w=1200&q=85')}
+.calendar-devotion-image{background-image:url('https://images.unsplash.com/photo-1514894780887-121968d00567?auto=format&fit=crop&w=1200&q=85')}
+.bible-devotion-image{background-image:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=85')}
+.daily-scripture-actions{display:flex;justify-content:flex-end;margin-top:16px}
+@media(max-width:560px){.liturgical-seasons b{min-width:98px}.liturgical-seasons span{font-size:11px}}
