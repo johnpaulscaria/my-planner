@@ -378,13 +378,13 @@ async function init(){
       box(.12,.1,1.78,mats.gold,side*6.96,2.68,z);
       box(.12,2.95,.1,mats.gold,side*6.96,4.15,z-.84);
       box(.12,2.95,.1,mats.gold,side*6.96,4.15,z+.84);
-      const image=new THREE.Mesh(new THREE.PlaneGeometry(1.48,2.52),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+      const image=new THREE.Mesh(new THREE.PlaneGeometry(1.48,2.52),new THREE.MeshBasicMaterial({color:0x563b2b,side:THREE.DoubleSide}));
       image.position.set(faceX,4.18,z);image.rotation.y=rotation;image.castShadow=false;world.add(image);
       const fileNo=fileOrder[i],num=String(fileNo).padStart(2,'0');
       const filename="St._Mary's_Cathedral_-_Sydney_-_Painting_-_"+num+".jpg";
       const hash=hashes[fileNo-1];
       const url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+hash[0]+'/'+hash+'/'+filename+'/420px-'+filename;
-      stationLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;image.material.map=tex;image.material.needsUpdate=true;},undefined,error=>console.warn('Kairos Station '+(i+1)+' artwork unavailable:',error));
+      stationLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;},undefined,error=>{console.warn('Kairos Station '+(i+1)+' image unavailable; using biblical fresco fallback:',error);stationLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{tex.colorSpace=THREE.SRGBColorSpace;image.material.map=tex;image.material.color.set(0xffffff);image.material.needsUpdate=true;});});
       const c=document.createElement('canvas');c.width=512;c.height=128;
       const ctx=c.getContext('2d');ctx.fillStyle='#3b2418';ctx.fillRect(0,0,512,128);
       ctx.strokeStyle='#d0ad68';ctx.lineWidth=7;ctx.strokeRect(8,8,496,112);
