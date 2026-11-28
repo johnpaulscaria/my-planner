@@ -403,16 +403,16 @@ async function init(){
     ];
     const muralNames=['THE CREATION OF ADAM','THE LAST SUPPER'];
     const muralLoader=new THREE.TextureLoader();muralLoader.setCrossOrigin('anonymous');
-    const upperZ=[13,6,-1,-8,-15,-22,-29];
+    const upperZ=[9.5,2.5,-4.5,-11.5,-18.5,-25.5,-32.5];
     for(const side of [-1,1]){
       upperZ.forEach((z,i)=>{
-        const x=side*7.17,y=6.42;
-        box(.14,1.52,2.36,mats.wood,x,y,z);
-        box(.1,.1,2.42,mats.gold,side*7.08,7.18,z);
-        box(.1,.1,2.42,mats.gold,side*7.08,5.66,z);
+        const x=side*7.17,y=6.76;
+        box(.14,1.32,2.36,mats.wood,x,y,z);
+        box(.1,.1,2.42,mats.gold,side*7.08,7.42,z);
+        box(.1,.1,2.42,mats.gold,side*7.08,6.10,z);
         box(.1,1.56,.1,mats.gold,side*7.08,y,z-1.2);
         box(.1,1.56,.1,mats.gold,side*7.08,y,z+1.2);
-        const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.16,1.32),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+        const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.16,1.08),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
         panel.position.set(side*7.075,y,z);panel.rotation.y=side<0?Math.PI/2:-Math.PI/2;world.add(panel);
         const artIndex=(i+(side>0?1:0))%2;
         muralLoader.load(muralUrls[artIndex],tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;panel.material.map=tex;panel.material.needsUpdate=true;},undefined,e=>console.warn('Kairos biblical mural unavailable:',e));
