@@ -268,7 +268,7 @@ async function init(){
   const robeColors=[0x283b55,0x6b3d36,0x6b604e,0x394b3d,0x75604c,0x433b55,0x8b745a];
   const between=(a,b,r,mat,parent)=>{
     const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);
-    const mesh=add(new THREE.CylinderGeometry(r*.82,r,delta.length(),8),mat,...start.clone().add(end).multiplyScalar(.5).toArray(),parent);
+    const mesh=add(new THREE.CylinderGeometry(r*.82,r,delta.length(),16),mat,...start.clone().add(end).multiplyScalar(.5).toArray(),parent);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
     return mesh;
   };
@@ -279,11 +279,11 @@ async function init(){
     const hair=new THREE.MeshStandardMaterial({color:index%3===0?0x30251d:0x514033,roughness:1});
     between([-.13,.92,-.05],[-.22,.28,-.35],.13,cloth,g);
     between([.13,.92,-.05],[.22,.28,-.35],.13,cloth,g);
-    const torso=add(new THREE.CylinderGeometry(.22,.31,.86,10),cloth,0,1.57,0,g);torso.rotation.x=-.08;
-    add(new THREE.SphereGeometry(.235,14,12),skin,0,2.18,-.015,g);
-    add(new THREE.SphereGeometry(.24,12,8),hair,0,2.27,.025,g);
+    const torso=add(new THREE.CylinderGeometry(.22,.31,.86,24),cloth,0,1.57,0,g);torso.rotation.x=-.08;
+    add(new THREE.SphereGeometry(.235,28,20),skin,0,2.18,-.015,g);
+    add(new THREE.SphereGeometry(.24,24,16),hair,0,2.27,.025,g);
     const eyes=new THREE.MeshBasicMaterial({color:0x211a15});
-    add(new THREE.SphereGeometry(.018,6,6),eyes,-.075,2.19,-.22,g);
+    add(new THREE.SphereGeometry(.018,10,8),eyes,-.075,2.19,-.22,g);
     add(new THREE.SphereGeometry(.018,6,6),eyes,.075,2.19,-.22,g);
     between([-.22,1.88,-.02],[-.34,1.25,-.25],.075,cloth,g);
     between([.22,1.88,-.02],[.34,1.25,-.25],.075,cloth,g);
@@ -306,9 +306,9 @@ async function init(){
     const alb=new THREE.MeshStandardMaterial({color:0xe8dfca,roughness:.82});
     const skin=new THREE.MeshStandardMaterial({color:0xc18c68,roughness:.8});
     const trim=new THREE.MeshStandardMaterial({color:0xb99a60,metalness:.35,roughness:.5});
-    add(new THREE.CylinderGeometry(.23,.48,1.65,12),alb,0,1.45,0,g);
+    add(new THREE.CylinderGeometry(.23,.48,1.65,28),alb,0,1.45,0,g);
     add(new THREE.TorusGeometry(.34,.035,8,32),trim,0,1.95,0,g);
-    add(new THREE.SphereGeometry(.21,14,12),skin,0,2.48,0,g);
+    add(new THREE.SphereGeometry(.21,28,20),skin,0,2.48,0,g);
     add(new THREE.SphereGeometry(.22,12,8),new THREE.MeshStandardMaterial({color:0x514033}),0,2.57,.025,g);
     between([-.22,2.02,0],[-.48,1.55,.12],.085,alb,g);
     between([.22,2.02,0],[.48,1.55,.12],.085,alb,g);
@@ -321,19 +321,19 @@ async function init(){
   const photoLoader=new THREE.TextureLoader();photoLoader.setCrossOrigin('anonymous');
   const saintPhotos=[
     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg'
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg'
   ];
   const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
     box(1.45,.52,1.15,mats.darkStone,x,.02,z);
     box(1.28,.12,1.02,mats.gold,x,.34,z);
-    box(1.9,3.25,.18,mats.darkStone,x,2.08,z);
-    box(1.68,3.02,.12,mats.woodLight,x,2.08,z);
-    const arch=add(new THREE.TorusGeometry(.83,.07,10,40,Math.PI),mats.gold,x,3.35,z);arch.rotation.z=Math.PI;
+    box(1.9,3.25,.18,mats.darkStone,0,2.08,0,g);
+    box(1.68,3.02,.12,mats.woodLight,0,2.08,.08,g);
+    const arch=add(new THREE.TorusGeometry(.83,.07,10,40,Math.PI),mats.gold,0,3.35,.12,g);arch.rotation.z=Math.PI;
     const photo=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.65),new THREE.MeshBasicMaterial({color:0xddd0bb,side:THREE.DoubleSide}));
-    photo.position.set(0,2.02,.12);g.add(photo);
+    photo.position.set(0,2.02,.16);g.add(photo);
     photoLoader.load(saintPhotos[index%saintPhotos.length],tex=>{tex.colorSpace=THREE.SRGBColorSpace;photo.material.map=tex;photo.material.color.set(0xffffff);photo.material.needsUpdate=true;},undefined,e=>console.warn('Kairos saint photograph unavailable:',e));
     const nicheLight=new THREE.PointLight(0xffd49a,1.6,5,2);nicheLight.position.set(x+(x<0?.5:-.5),3.1,z+1.1);world.add(nicheLight);
   };
