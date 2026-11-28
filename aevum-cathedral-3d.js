@@ -100,13 +100,13 @@ async function init(){
   }
   // A continuous barrel-vault ceiling above the nave, with a raised crown.
   {
-    const verts=[],indices=[],nx=36,nz=100;
+    const verts=[],indices=[],uvs=[],nx=36,nz=100;
     for(let iz=0;iz<=nz;iz++){
       const z=17-(iz/nz)*52;
       for(let ix=0;ix<=nx;ix++){
         const x=-7.45+(ix/nx)*14.9;
         const y=7.55+2.45*(1-Math.pow(x/7.45,2));
-        verts.push(x,y,z);
+        verts.push(x,y,z);uvs.push(ix/nx,iz/nz);
       }
     }
     for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){
@@ -115,9 +115,15 @@ async function init(){
     }
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
     geo.setIndex(indices);geo.computeVertexNormals();
-    const ceiling=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x514638,roughness:.96,side:THREE.DoubleSide}));
-    ceiling.receiveShadow=true;world.add(ceiling);
+    const ceilingMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.96,side:THREE.DoubleSide});
+    const ceiling=new THREE.Mesh(geo,ceilingMat);ceiling.receiveShadow=false;world.add(ceiling);
+    // Complete biblical fresco cycle across the barrel vault: Gaudenzio Ferrari, 1513.
+    const vaultFrescoLoader=new THREE.TextureLoader();vaultFrescoLoader.setCrossOrigin('anonymous');
+    vaultFrescoLoader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/GaudenzioFerrari_StorieCristo_Varallo2.jpg/960px-GaudenzioFerrari_StorieCristo_Varallo2.jpg',tex=>{
+      tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;ceilingMat.map=tex;ceilingMat.needsUpdate=true;
+    },undefined,error=>console.warn('Kairos ceiling fresco unavailable:',error));
   }
   // Richly carved vault: longitudinal ribs, gilded bosses and hanging chandeliers.
   {
@@ -350,6 +356,44 @@ async function init(){
   makeSaint(5.8,10,0x633d36,1,1);
   makeSaint(-5.8,-2,0x526044,1,2);
   makeSaint(5.8,-24,0x4c3c60,0,3);
+  // Fourteen Stations of the Cross, arranged in devotional order around both nave walls.
+  // Paintings photographed at St Mary's Cathedral, Sydney; released into the public domain by Jason7825.
+  {
+    const stationNames=[
+      'JESUS IS CONDEMNED','JESUS TAKES THE CROSS','THE FIRST FALL','JESUS MEETS HIS MOTHER',
+      'SIMON HELPS JESUS','VERONICA WIPES HIS FACE','THE SECOND FALL','JESUS MEETS THE WOMEN',
+      'THE THIRD FALL','JESUS IS STRIPPED','JESUS IS NAILED TO THE CROSS','JESUS DIES ON THE CROSS',
+      'JESUS IS TAKEN DOWN','JESUS IS LAID IN THE TOMB'
+    ];
+    const fileOrder=[7,6,5,4,3,2,1,14,13,12,11,10,9,8];
+    const zLeft=[13,6,-1,-8,-15,-22,-29],zRight=[-29,-22,-15,-8,-1,6,13];
+    const stationLoader=new THREE.TextureLoader();stationLoader.setCrossOrigin('anonymous');
+    const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
+    const hashes=['d5','fe','22','f1','a2','d8','54','ae','1f','6b','b7','e7','ca','25'];
+    for(let i=0;i<14;i++){
+      const side=i<7?-1:1,slot=i<7?i:i-7,z=side<0?zLeft[slot]:zRight[slot];
+      const x=side*7.08,faceX=side*6.985,rotation=side<0?Math.PI/2:-Math.PI/2;
+      box(.18,2.9,1.72,mats.wood,x,4.15,z);
+      box(.12,.1,1.78,mats.gold,side*6.96,5.62,z);
+      box(.12,.1,1.78,mats.gold,side*6.96,2.68,z);
+      box(.12,2.95,.1,mats.gold,side*6.96,4.15,z-.84);
+      box(.12,2.95,.1,mats.gold,side*6.96,4.15,z+.84);
+      const image=new THREE.Mesh(new THREE.PlaneGeometry(1.48,2.52),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+      image.position.set(faceX,4.18,z);image.rotation.y=rotation;image.castShadow=false;world.add(image);
+      const fileNo=fileOrder[i],num=String(fileNo).padStart(2,'0');
+      const filename="St._Mary's_Cathedral_-_Sydney_-_Painting_-_"+num+".jpg";
+      const hash=hashes[fileNo-1];
+      const url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+hash[0]+'/'+hash+'/'+filename+'/420px-'+filename;
+      stationLoader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=1;image.material.map=tex;image.material.needsUpdate=true;},undefined,error=>console.warn('Kairos Station '+(i+1)+' artwork unavailable:',error));
+      const c=document.createElement('canvas');c.width=512;c.height=128;
+      const ctx=c.getContext('2d');ctx.fillStyle='#3b2418';ctx.fillRect(0,0,512,128);
+      ctx.strokeStyle='#d0ad68';ctx.lineWidth=7;ctx.strokeRect(8,8,496,112);
+      ctx.fillStyle='#f3dfb6';ctx.textAlign='center';ctx.font='bold 29px Georgia';ctx.fillText(roman[i]+'  ·  '+stationNames[i],256,78,470);
+      const plaqueTex=new THREE.CanvasTexture(c);plaqueTex.colorSpace=THREE.SRGBColorSpace;
+      const plaque=new THREE.Mesh(new THREE.PlaneGeometry(1.42,.36),new THREE.MeshBasicMaterial({map:plaqueTex,side:THREE.DoubleSide}));
+      plaque.position.set(faceX,2.43,z);plaque.rotation.y=rotation;world.add(plaque);
+    }
+  }
   // Floating devotional interaction markers.
   const hotspot=(id,label,x,y,z,color=0xe4c27d)=>{
     const group=new THREE.Group();group.position.set(x,y,z);world.add(group);
