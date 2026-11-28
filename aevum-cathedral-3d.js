@@ -125,7 +125,7 @@ async function init(){
     const vaultY=x=>7.55+2.45*(1-Math.pow(x/7.45,2));
     for(const x of [-5.8,-3.8,0,3.8,5.8]){
       const pts=[];
-      for(let i=0;i<=32;i++){const z=15-i*1.5;pts.push(new THREE.Vector3(x,vaultY(x),z));}
+      for(let i=0;i<=32;i++){const z=15-i*1.5;pts.push(new THREE.Vector3(x,vaultY(x)-.075,z));}
       add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.055,8,false),mats.gold,0,0,0);
     }
     for(const z of [12,5,-2,-9,-16,-23,-30]){
@@ -144,9 +144,9 @@ async function init(){
         add(new THREE.TubeGeometry(curve,16,.035,6,false),mats.gold,0,0,0);
         cylinder(.045,.055,.28,mats.ivory,x,7.88,zz,world,8);
         add(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0xffc879}),x,8.08,zz);
-        const lamp=new THREE.PointLight(0xffc879,2.4,8,2);lamp.position.set(x,8.05,zz);world.add(lamp);
       }
       const crown=add(new THREE.TorusGeometry(.5,.035,8,40),mats.gold,0,8.22,z);crown.rotation.x=Math.PI/2;
+      const chandelierLight=new THREE.PointLight(0xffc879,5.5,13,2);chandelierLight.position.set(0,8.05,z);world.add(chandelierLight);
     }
   }
   // Far apse and sanctuary.
