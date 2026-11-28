@@ -321,11 +321,10 @@ async function init(){
   const photoLoader=new THREE.TextureLoader();photoLoader.setCrossOrigin('anonymous');
   const saintPhotos=[
     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg',
-    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg'
-  ];
-  const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_%C3%89glise_Saint-Pierre_-_Statue_saint_Fran%C3%A7ois.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/St.antony_statue_in_avadi_church.jpg/960px-St.antony_statue_in_avadi_church.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Saint_Joseph_statue.jpg/960px-Saint_Joseph_statue.jpg'
+  ];  const makeSaint=(x,z,robeColor,pose=0,index=0)=>{
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
     box(1.45,.52,1.15,mats.darkStone,x,.02,z);
     box(1.28,.12,1.02,mats.gold,x,.34,z);
