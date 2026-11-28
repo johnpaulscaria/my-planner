@@ -166,3 +166,17 @@
  #aevum-spiritual-game .cathedral-mobile-pad button:nth-child(3){grid-column:2;grid-row:2}
  #aevum-spiritual-game .cathedral-mobile-pad button:nth-child(4){grid-column:3;grid-row:2}
 }
+
+
+/* Hide the previous 2D game UI once the 3D cathedral takes over. */
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-sidebar,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-title,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-date,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-plan,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-zones,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-player,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-hint,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-minimap,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-quick,
+#aevum-spiritual-game[data-cathedral3d="ready"] .aevum-mobile-controls{display:none!important}
+#aevum-spiritual-game .cathedral-load-error{position:absolute;z-index:30;inset:15% 10%;display:grid;place-items:center;padding:25px;background:#160f0bf2;border:1px solid #c5a16a;color:#f4dfb7;text-align:center;font:16px/1.6 Georgia}
