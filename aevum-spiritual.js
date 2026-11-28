@@ -79,6 +79,7 @@ function step(){let dx=0,dy=0;if(keys.w||keys.ArrowUp)dy=-.65;if(keys.s||keys.Ar
 let movementTimer=null;
 function onKeyDown(e){
  if(!game||game.hidden)return;
+ if(game.dataset.cathedral3d==='ready')return;
  const typing=e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable);
  if(!typing&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
  if(e.key==='Escape'){closeDialog();return;}
