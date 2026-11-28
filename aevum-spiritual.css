@@ -114,3 +114,15 @@
 .bible-devotion-image{background-image:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=85')}
 .daily-scripture-actions{display:flex;justify-content:flex-end;margin-top:16px}
 @media(max-width:560px){.liturgical-seasons b{min-width:98px}.liturgical-seasons span{font-size:11px}}
+
+/* Added devotional spaces */
+.confessional .object-art{background:linear-gradient(90deg,#28180f,#76502d 48%,#24160e);border:2px solid #c5a16b}
+.confessional .object-art:before{inset:7px 25% 7px;border:2px solid #d6b477;background:repeating-linear-gradient(90deg,#28180f 0 5px,#9d7848 6px 7px)}
+.calendar-object .object-art{background:linear-gradient(145deg,#344536,#18251b);border-color:#c8b27d}
+.calendar-object .object-art:before{inset:10px;border:1px solid #e6d2a2;background:repeating-linear-gradient(0deg,transparent 0 9px,#e6d2a244 10px 11px)}
+.liturgical-seasons{display:grid;gap:7px;margin:14px 0}
+.liturgical-seasons article{display:flex;gap:12px;align-items:center;padding:10px 12px;background:#ffffff09;border:1px solid #c5a16b44;border-radius:6px}
+.liturgical-seasons b{min-width:118px;color:#f1d49d;font:14px Georgia,serif}
+.liturgical-seasons span{color:#d1c0a1;font:12px Arial,sans-serif}
+.liturgical-note{font-size:11px!important;color:#bca989!important;border-top:1px solid #c5a16b33;padding-top:10px}
+@media(max-width:560px){.liturgical-seasons b{min-width:98px}.liturgical-seasons span{font-size:11px}}
