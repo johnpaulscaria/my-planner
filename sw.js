@@ -1,7 +1,7 @@
-const V = 'kairos-cathedral-3d-20261128-9';
+const V = 'kairos-cathedral-3d-20261128-10';
 const SHELL = [
   './', 'index.html', 'style.css', 'ios.css', 'world-theme.css', 'world-theme.css?v=vocab-spacious-stone-20261110-11', 'app.js?v=vocab-ivory-tabs-fix-20261110-10', 'kairos.js?v=vocab-ivory-tabs-fix-20261110-10', 'world-theme.css?v=black-white-gold-20261110-1', 'app.js',
-  'upgrade.js', 'reading-room.js', 'reading-bridge.js', 'reading-room.css', 'kairos.js', 'aevum-spiritual.js?v=cathedral-bootstrap-20261128-3', 'scripture-library.js?v=heaven-spaces-20261128-1', 'scripture-library.css?v=heaven-spaces-20261128-1', 'aevum-spiritual.css?v=cathedral-3d-20261128-8', 'aevum-cathedral-3d.js?v=cathedral-3d-20261128-7', 'images/kairos-rosary.svg', 'images/kairos-bible.svg', 'images/kairos-home-landscape.svg', 'config.js', 'manifest.webmanifest',
+  'upgrade.js', 'reading-room.js', 'reading-bridge.js', 'reading-room.css', 'kairos.js', 'aevum-spiritual.js?v=cathedral-bootstrap-20261128-4', 'scripture-library.js?v=heaven-spaces-20261128-1', 'scripture-library.css?v=heaven-spaces-20261128-1', 'aevum-spiritual.css?v=cathedral-3d-20261128-9', 'aevum-cathedral-3d.js?v=cathedral-3d-20261128-9', 'images/kairos-rosary.svg', 'images/kairos-bible.svg', 'images/kairos-home-landscape.svg', 'config.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'
 ];
