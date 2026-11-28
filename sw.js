@@ -1,7 +1,7 @@
-const V = 'kairos-cathedral-3d-20261128-5';
+const V = 'kairos-cathedral-3d-20261128-6';
 const SHELL = [
   './', 'index.html', 'style.css', 'ios.css', 'world-theme.css', 'world-theme.css?v=vocab-spacious-stone-20261110-11', 'app.js?v=vocab-ivory-tabs-fix-20261110-10', 'kairos.js?v=vocab-ivory-tabs-fix-20261110-10', 'world-theme.css?v=black-white-gold-20261110-1', 'app.js',
-  'upgrade.js', 'reading-room.js', 'reading-bridge.js', 'reading-room.css', 'kairos.js', 'aevum-spiritual.js?v=heaven-spaces-20261128-1', 'scripture-library.js?v=heaven-spaces-20261128-1', 'scripture-library.css?v=heaven-spaces-20261128-1', 'aevum-spiritual.css?v=cathedral-3d-20261128-4', 'aevum-cathedral-3d.js?v=cathedral-3d-20261128-4', 'images/kairos-rosary.svg', 'images/kairos-bible.svg', 'images/kairos-home-landscape.svg', 'config.js', 'manifest.webmanifest',
+  'upgrade.js', 'reading-room.js', 'reading-bridge.js', 'reading-room.css', 'kairos.js', 'aevum-spiritual.js?v=heaven-spaces-20261128-1', 'scripture-library.js?v=heaven-spaces-20261128-1', 'scripture-library.css?v=heaven-spaces-20261128-1', 'aevum-spiritual.css?v=cathedral-3d-20261128-5', 'aevum-cathedral-3d.js?v=cathedral-3d-20261128-5', 'images/kairos-rosary.svg', 'images/kairos-bible.svg', 'images/kairos-home-landscape.svg', 'config.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'
 ];
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  const ours = u.origin === location.origin || u.hostname === 'cdn.jsdelivr.net';
+  const ours = u.origin === location.origin;
   if (e.request.method !== 'GET' || !ours) return;
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(e.request);
