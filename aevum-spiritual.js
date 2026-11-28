@@ -101,7 +101,12 @@ function onClick(e){
  const g=e.target.closest('[data-game]');if(g){const action=g.dataset.game;if(action==='close'){closeDialog();return;}if(action==='plan'){openPlan();return;}if(action==='extras'){openExtras();return;}if(action==='journal'){interact('journal');return;}if(action==='home'||action==='exit'){exit();return;}}
  if(e.target.classList.contains('aevum-modal'))closeDialog();
 }
-function enter(){ensure();state=load();player={x:50,y:88};game.hidden=false;document.body.style.overflow='hidden';if(movementTimer){clearInterval(movementTimer);movementTimer=null;}render();}
+let cathedralLoad=null;
+ function enter(){ensure();state=load();player={x:50,y:88};game.hidden=false;document.body.style.overflow='hidden';if(movementTimer){clearInterval(movementTimer);movementTimer=null;}render();
+  if(game.dataset.cathedral3d!=='ready'&&!cathedralLoad){
+   cathedralLoad=import('./aevum-cathedral-3d.js?v=cathedral-3d-20261128-3').then(()=>{if(game.dataset.cathedral3d!=='ready')throw new Error('Cathedral scene did not initialize');}).catch(err=>{console.error('Kairos cathedral failed to load:',err);const host=game.querySelector('.aevum-scene');if(host&&!host.querySelector('.cathedral-load-error')){const msg=document.createElement('div');msg.className='cathedral-load-error';msg.textContent='The 3D cathedral could not load. Check your internet connection and refresh Kairos.';host.appendChild(msg);}cathedralLoad=null;});
+  }
+ }
 function exit(){if(game)game.hidden=true;document.body.style.overflow='';closeDialog();if(window.Kairos&&typeof window.Kairos.home==='function')window.Kairos.home();else{const home=$('#kairos-home');if(home)home.hidden=false;const shell=$('.app-shell');if(shell)shell.hidden=true;document.body.classList.add('kairos-at-home');}}
 
 
