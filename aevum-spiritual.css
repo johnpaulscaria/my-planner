@@ -180,3 +180,5 @@
 #aevum-spiritual-game[data-cathedral3d="ready"] .aevum-quick,
 #aevum-spiritual-game[data-cathedral3d="ready"] .aevum-mobile-controls{display:none!important}
 #aevum-spiritual-game .cathedral-load-error{position:absolute;z-index:30;inset:15% 10%;display:grid;place-items:center;padding:25px;background:#160f0bf2;border:1px solid #c5a16a;color:#f4dfb7;text-align:center;font:16px/1.6 Georgia}
+
+.rosary-image-credit{margin:-9px 0 12px;color:#c7b28e;font:10px/1.5 Arial,sans-serif;text-align:right;letter-spacing:.02em}
