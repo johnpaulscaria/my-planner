@@ -120,6 +120,35 @@ async function init(){
     const ceiling=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x514638,roughness:.96,side:THREE.DoubleSide}));
     ceiling.receiveShadow=true;world.add(ceiling);
   }
+  // Richly carved vault: longitudinal ribs, gilded bosses and hanging chandeliers.
+  {
+    const vaultY=x=>7.55+2.45*(1-Math.pow(x/7.45,2));
+    for(const x of [-5.8,-3.8,0,3.8,5.8]){
+      const pts=[];
+      for(let i=0;i<=32;i++){const z=15-i*1.5;pts.push(new THREE.Vector3(x,vaultY(x),z));}
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.055,8,false),mats.gold,0,0,0);
+    }
+    for(const z of [12,5,-2,-9,-16,-23,-30]){
+      const boss=add(new THREE.TorusGeometry(.34,.045,8,32),mats.gold,0,9.92,z);boss.rotation.x=Math.PI/2;
+      add(new THREE.SphereGeometry(.13,12,10),mats.ivory,0,9.88,z);
+      for(const x of [-3.8,3.8]){
+        const small=add(new THREE.TorusGeometry(.19,.025,7,24),mats.ivory,x,vaultY(x)-.02,z);small.rotation.x=Math.PI/2;
+      }
+    }
+    for(const z of [9,-7,-23]){
+      cylinder(.035,.035,1.05,mats.gold,0,8.95,z,world,8);
+      cylinder(.17,.22,.22,mats.gold,0,8.35,z,world,12);
+      for(let a=0;a<6;a++){
+        const angle=a*Math.PI/3,x=Math.cos(angle)*.72,zz=z+Math.sin(angle)*.72;
+        const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,8.35,z),new THREE.Vector3(x*.55,8.12,z+Math.sin(angle)*.4),new THREE.Vector3(x,7.98,zz)]);
+        add(new THREE.TubeGeometry(curve,16,.035,6,false),mats.gold,0,0,0);
+        cylinder(.045,.055,.28,mats.ivory,x,7.88,zz,world,8);
+        add(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0xffc879}),x,8.08,zz);
+        const lamp=new THREE.PointLight(0xffc879,2.4,8,2);lamp.position.set(x,8.05,zz);world.add(lamp);
+      }
+      const crown=add(new THREE.TorusGeometry(.5,.035,8,40),mats.gold,0,8.22,z);crown.rotation.x=Math.PI/2;
+    }
+  }
   // Far apse and sanctuary.
   box(15,7,.5,mats.stone,0,3.5,-34);
   box(12,.45,8,mats.woodLight,0,.02,-25);
@@ -178,6 +207,86 @@ async function init(){
   box(.14,1.0,.14,mats.wood,4.55,.5,-5);
   box(.14,1.0,.14,mats.wood,5.65,.5,-5);
   box(.85,.1,.6,mats.ivory,5.1,1.1,-5);
+  // Human figures seated in the pews make the nave feel inhabited.
+  const skinTones=[0xb77d58,0xd1a17a,0x8d5d43,0xe0b58e,0x9b694d];
+  const robeColors=[0x283b55,0x6b3d36,0x6b604e,0x394b3d,0x75604c,0x433b55,0x8b745a];
+  const between=(a,b,r,mat,parent)=>{
+    const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);
+    const mesh=add(new THREE.CylinderGeometry(r*.82,r,delta.length(),8),mat,...start.clone().add(end).multiplyScalar(.5).toArray(),parent);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+    return mesh;
+  };
+  const makeWorshipper=(x,z,index)=>{
+    const g=new THREE.Group();g.position.set(x,0,z);world.add(g);
+    const skin=new THREE.MeshStandardMaterial({color:skinTones[index%skinTones.length],roughness:.82});
+    const cloth=new THREE.MeshStandardMaterial({color:robeColors[index%robeColors.length],roughness:.9});
+    const hair=new THREE.MeshStandardMaterial({color:index%3===0?0x30251d:0x514033,roughness:1});
+    between([-.13,.92,-.05],[-.22,.28,-.35],.13,cloth,g);
+    between([.13,.92,-.05],[.22,.28,-.35],.13,cloth,g);
+    const torso=add(new THREE.CylinderGeometry(.22,.31,.86,10),cloth,0,1.57,0,g);torso.rotation.x=-.08;
+    add(new THREE.SphereGeometry(.235,14,12),skin,0,2.18,-.015,g);
+    add(new THREE.SphereGeometry(.24,12,8),hair,0,2.27,.025,g);
+    const eyes=new THREE.MeshBasicMaterial({color:0x211a15});
+    add(new THREE.SphereGeometry(.018,6,6),eyes,-.075,2.19,-.22,g);
+    add(new THREE.SphereGeometry(.018,6,6),eyes,.075,2.19,-.22,g);
+    between([-.22,1.88,-.02],[-.34,1.25,-.25],.075,cloth,g);
+    between([.22,1.88,-.02],[.34,1.25,-.25],.075,cloth,g);
+    add(new THREE.SphereGeometry(.075,8,8),skin,-.34,1.23,-.25,g);
+    add(new THREE.SphereGeometry(.075,8,8),skin,.34,1.23,-.25,g);
+  };
+  let worshipperIndex=0;
+  for(let row=0;row<6;row++){
+    const z=7.8-row*3.1;
+    for(const side of [-1,1]){
+      for(const offset of [1.72,3.25]){
+        if((row+Math.round(offset*10))%5===0)continue;
+        makeWorshipper(side*offset,z,worshipperIndex++);
+      }
+    }
+  }
+  // A celebrant stands near the sanctuary, facing the congregation.
+  {
+    const g=new THREE.Group();g.position.set(0,0,-23.6);g.rotation.y=Math.PI;world.add(g);
+    const alb=new THREE.MeshStandardMaterial({color:0xe8dfca,roughness:.82});
+    const skin=new THREE.MeshStandardMaterial({color:0xc18c68,roughness:.8});
+    const trim=new THREE.MeshStandardMaterial({color:0xb99a60,metalness:.35,roughness:.5});
+    add(new THREE.CylinderGeometry(.23,.48,1.65,12),alb,0,1.45,0,g);
+    add(new THREE.TorusGeometry(.34,.035,8,32),trim,0,1.95,0,g);
+    add(new THREE.SphereGeometry(.21,14,12),skin,0,2.48,0,g);
+    add(new THREE.SphereGeometry(.22,12,8),new THREE.MeshStandardMaterial({color:0x514033}),0,2.57,.025,g);
+    between([-.22,2.02,0],[-.48,1.55,.12],.085,alb,g);
+    between([.22,2.02,0],[.48,1.55,.12],.085,alb,g);
+    add(new THREE.SphereGeometry(.08,8,8),skin,-.48,1.55,.12,g);
+    add(new THREE.SphereGeometry(.08,8,8),skin,.48,1.55,.12,g);
+    box(.12,.45,.1,trim,0,1.45,-.25,g);
+  }
+  // Sculpted saint statues in side chapels, with robes, halos and attributes.
+  const makeSaint=(x,z,robeColor,pose=0)=>{
+    const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);
+    const robe=new THREE.MeshStandardMaterial({color:robeColor,roughness:.88});
+    const skin=new THREE.MeshStandardMaterial({color:0xc79570,roughness:.82});
+    const trim=new THREE.MeshStandardMaterial({color:0xc3a16a,metalness:.45,roughness:.4});
+    box(.95,.55,.95,mats.darkStone,x,.0,z);
+    box(.82,.12,.82,mats.gold,x,.33,z);
+    add(new THREE.ConeGeometry(.36,1.35,10),robe,0,1.12,0,g);
+    add(new THREE.SphereGeometry(.2,14,12),skin,0,1.98,0,g);
+    const halo=add(new THREE.TorusGeometry(.34,.045,8,32),trim,0,2.02,-.12,g);halo.rotation.y=0;
+    between([-.22,1.65,0],[-.46,1.12,.12],.09,robe,g);
+    between([.22,1.65,0],[.48,1.35,-.05],.09,robe,g);
+    add(new THREE.SphereGeometry(.075,8,8),skin,-.46,1.12,.12,g);
+    add(new THREE.SphereGeometry(.075,8,8),skin,.48,1.35,-.05,g);
+    if(pose===1){
+      cylinder(.025,.025,1.65,trim,.62,1.55,-.04,g,8);
+      add(new THREE.SphereGeometry(.12,10,8),trim,.62,2.42,-.04,g);
+    }else{
+      box(.08,.52,.08,trim,-.52,1.42,-.1,g);
+      box(.34,.07,.08,trim,-.52,1.55,-.1,g);
+    }
+  };
+  makeSaint(-5.8,10,0x40516d,0);
+  makeSaint(5.8,10,0x633d36,1);
+  makeSaint(-5.8,-2,0x526044,1);
+  makeSaint(5.8,-24,0x4c3c60,0);
   // Floating devotional interaction markers.
   const hotspot=(id,label,x,y,z,color=0xe4c27d)=>{
     const group=new THREE.Group();group.position.set(x,y,z);world.add(group);
