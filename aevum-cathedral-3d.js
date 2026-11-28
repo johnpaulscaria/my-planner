@@ -1,8 +1,9 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 (() => {
+ function init(){
   const game = document.getElementById('aevum-spiritual-game');
-  if (!game || game.dataset.cathedral3d === 'ready') return;
+  if (!game || game.dataset.cathedral3d === 'ready') return false;
   game.dataset.cathedral3d = 'ready';
   const sceneHost = game.querySelector('.aevum-scene');
   if (!sceneHost) return;
@@ -203,4 +204,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   }
   animate();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(keys).forEach(k=>keys[k]=false);});
+  return true;
+ }
+ if(!init()){const observer=new MutationObserver(()=>{if(init())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}
 })();
