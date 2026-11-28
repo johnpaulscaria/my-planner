@@ -1,18 +1,32 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const loadThree = async () => {
+  const sources = [
+    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+    'https://unpkg.com/three@0.160.0/build/three.module.js',
+    'https://esm.sh/three@0.160.0'
+  ];
+  let lastError;
+  for (const source of sources) {
+    try { return await import(source); }
+    catch (error) { lastError = error; console.warn('Kairos: Three.js source failed:', source, error); }
+  }
+  throw new Error('Could not load the 3D engine from the available CDNs. Check network access to jsDelivr, unpkg and esm.sh. ' + (lastError?.message || ''));
+};
 
-(() => {
- function init(){
+async function init(){
   const game = document.getElementById('aevum-spiritual-game');
   if (!game || game.dataset.cathedral3d === 'ready') return false;
   const sceneHost = game.querySelector('.aevum-scene');
-  if (!sceneHost) return false;
+  if (!sceneHost) throw new Error('The Heaven scene container was not found.');
+  const THREE = await loadThree();
 
   sceneHost.innerHTML = '<canvas class="aevum-three-canvas" aria-label="Explore the cathedral in first person"></canvas><div class="cathedral-vignette"></div><div class="cathedral-crosshair">＋</div><div class="cathedral-start"><div class="cathedral-start-card"><span>✦ &nbsp; KAIROS · FOR HEAVEN</span><h2>Enter the sanctuary.</h2><p>Walk slowly. Look around. Find a quiet place to pray.</p><button type="button" data-cathedral-start>ENTER CATHEDRAL</button><small>W A S D to walk · Mouse to look · E to interact · Esc to pause</small></div></div><div class="cathedral-dock"><span>VISIT A PLACE</span><button data-cathedral-zone="altar">✝ Altar</button><button data-cathedral-zone="rosary">✧ Marian Chapel</button><button data-cathedral-zone="bible">▤ Scripture</button><button data-cathedral-zone="journal">✎ Reflection</button><button data-cathedral-zone="confession">☼ Reconciliation</button><button data-cathedral-zone="calendar">◷ Church year</button><button data-cathedral-zone="mass">✝ Holy Mass</button><button data-cathedral-zone="prayer">☼ Prayer</button></div><div class="cathedral-mobile-pad"><button data-cat-move="forward">↑</button><button data-cat-move="left">←</button><button data-cat-move="back">↓</button><button data-cat-move="right">→</button></div><div class="cathedral-status">THE NAVE <span>·</span> A PLACE OF STILLNESS</div>';
 
   game.querySelectorAll('.aevum-zones,.aevum-player,.aevum-minimap,.aevum-hint').forEach(el => el.style.display='none');
   const canvas=sceneHost.querySelector('canvas');
   canvas.tabIndex=0;
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  let renderer;
+  try { renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); }
+  catch (error) { throw new Error('This browser or device could not create a WebGL graphics context. Enable hardware acceleration or try a current Chrome/Edge browser. ' + (error?.message || '')); }
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
   renderer.setSize(sceneHost.clientWidth,sceneHost.clientHeight,false);
   renderer.shadowMap.enabled=true;
@@ -227,6 +241,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(keys).forEach(k=>keys[k]=false);});
   game.dataset.cathedral3d = 'ready';
   return true;
- }
- if(!init()){const observer=new MutationObserver(()=>{if(init())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}
-})();
+}
+
+await init();
