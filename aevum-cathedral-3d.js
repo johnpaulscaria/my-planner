@@ -201,9 +201,6 @@ async function init(){
     cylinder(.13,.16,.22,mats.gold,x,1.3,-26.55,world,16);
     for(let i=0;i<7;i++){const a=i*Math.PI*2/7;add(new THREE.SphereGeometry(.09,10,8),new THREE.MeshStandardMaterial({color:[0xb94b48,0xf1dfbd,0xd5a34b][i%3],roughness:.7}),x+Math.cos(a)*.18,1.52+Math.sin(i*2)*.05,-26.55+Math.sin(a)*.18);}
   }
-  // Cross silhouette above the sanctuary.
-  box(.2,2.6,.16,mats.gold,0,6.1,-32);
-  box(1.35,.2,.16,mats.gold,0,6.65,-32);
   // Rows of detailed pews, kept clear down the centre aisle.
   for(let z=8;z>=-14;z-=3.1){
     for(let side of [-1,1]){
