@@ -97,8 +97,8 @@ async function readChapter(slug,ch,focus){
   const chapterCount=bookMeta?bookMeta[2]:ch;
   const verseHtml=selected.map(v=>{
    const ml=mlSelected.find(x=>Number(x.verse)===Number(v.verse));
-   const enBlock=language==='both'?'<small class="ksl-language-label">ENGLISH · DOUAY-RHEIMS</small>':'';
-   const mlBlock=language==='both'?(ml?'<div class="ksl-translation"><small class="ksl-language-label">മലയാളം · POC</small><p>'+esc(ml.text)+'</p></div>':''):'';
+   const enBlock=language==='both'?'<small class="ksl-translation-label">ENGLISH · DOUAY-RHEIMS</small>':'';
+   const mlBlock=language==='both'?(ml?'<div class="ksl-translation"><small class="ksl-translation-label">മലയാളം · POC</small><p>'+esc(ml.text)+'</p></div>':''):'';
    const textBlock=language==='ml'?esc(v.text):'<div class="ksl-translation">'+enBlock+'<p>'+esc(v.text)+'</p></div>'+mlBlock;
    return '<article class="ksl-verse" id="ksl-v-'+v.verse+'"><sup>'+v.verse+'</sup><div class="ksl-verse-content">'+textBlock+'</div><button data-save-verse data-ref="'+esc(bookName+' '+ch+':'+v.verse)+'" data-text="'+esc(v.text)+'" title="Save verse">☆</button></article>';
   }).join('');
