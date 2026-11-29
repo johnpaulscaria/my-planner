@@ -101,6 +101,18 @@ async function openRef(ref){const p=parseRef(ref);if(!p)return;mode='books';book
 async function search(q){
  const target=$('[data-results]',root);if(!q.trim())return;
  target.innerHTML='<p class="ksl-muted">Searching Scripture…</p>';
+ if(language==='ml'){
+  try{
+   if(!window.KairosPOC||!window.KairosPOC.isConfigured())throw Error('Malayalam POC search requires authorized API access and a documented search endpoint. Open Thiruvachanam.in for the official reader meanwhile.');
+   const rows=await window.KairosPOC.search(q);
+   target.innerHTML=rows.map(x=>{
+    const ref=x.reference||x.heading||[x.book_name||x.book||'',x.chapter||'',x.verse||''].filter(Boolean).join(' ');
+    const txt=x.text||x.verse_text||x.content||'';
+    return '<article class="ksl-passage"><div class="ksl-ref">'+esc(ref)+'</div><p>'+esc(txt)+'</p></article>';
+   }).join('')||'<p class="ksl-muted">No matching POC verses found.</p>';
+  }catch(e){target.innerHTML='<p class="ksl-error">'+esc(e.message)+'</p><p><a href="https://thiruvachanam.in/" target="_blank" rel="noopener noreferrer">Open official POC Malayalam Bible ↗</a></p>';}
+  return;
+ }
  try{
   const url='https://thedouayrheims.com/api/search?q='+encodeURIComponent(q)+'&scope=verses&limit=50';
   let r;
