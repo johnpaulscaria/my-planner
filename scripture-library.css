@@ -5,3 +5,11 @@
 
 /* Language control visibility */
 .ksl-head-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ksl-language-label{display:flex;align-items:center;gap:8px;color:#e7d4b2;font:12px Arial;letter-spacing:.04em}.ksl-language-label select{background:#21180f;color:#f5e7cc;border:1px solid #c6a36b;border-radius:6px;padding:10px 30px 10px 12px;min-width:132px;font:13px Arial;cursor:pointer}.ksl-language-label select:focus{outline:2px solid #d4b478;outline-offset:2px}@media(max-width:600px){.ksl-head{gap:12px}.ksl-head-actions{align-items:flex-end;flex-direction:column}.ksl-language-label{font-size:11px}}
+
+/* Bilingual thematic Scripture reading */
+.ksl-language-bar{max-width:1100px;margin:0 auto 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;border:1px solid #b38e5944;border-radius:7px;background:#21180fc9;color:#e7d4b2;font:12px Arial}
+.ksl-language-bar strong{font-weight:600}.ksl-language-bar label{color:#cbbb9f}.ksl-language-bar select{background:#1b140d;color:#f5e7cc;border:1px solid #a98757;border-radius:6px;padding:8px 10px}
+.ksl-language-bar>span{margin-left:auto;color:#c6a36b}
+.ksl-verse-content{flex:1;min-width:0}.ksl-translation{padding:2px 0 8px}.ksl-translation p{margin:4px 0 8px;line-height:1.7;white-space:normal}.ksl-translation-label{display:block;color:#c6a36b;font:700 9px Arial;letter-spacing:.12em;margin:2px 0 5px}
+.ksl-verse-content .ksl-translation+.ksl-translation{border-top:1px solid #b38e5933;padding-top:9px}
+@media(max-width:600px){.ksl-language-bar{align-items:flex-start;gap:8px}.ksl-language-bar>span{width:100%;margin-left:0}.ksl-verse{gap:8px}}
