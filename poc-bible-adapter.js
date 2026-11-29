@@ -14,7 +14,7 @@
  'use strict';
  const cfg=()=>window.KAIROS_POC_API||{};
  const ready=()=>!!(cfg().booksUrl&&cfg().chapterUrl);
- const url=(template,values)=>String(template).replace(/\\{(bookId|chapter|query)\\}/g,(_,k)=>encodeURIComponent(values[k]??''));
+ const url=(template,values)=>String(template).replace(/\{(bookId|chapter|query)\}/g,(_,k)=>encodeURIComponent(values[k]??''));
  async function request(endpoint){
   const c=cfg(),res=await fetch(endpoint,{method:'GET',headers:Object.assign({Accept:'application/json'},c.headers||{}),credentials:c.credentials||'omit',cache:'no-store'});
   if(!res.ok)throw Error('POC API request failed (HTTP '+res.status+').');
