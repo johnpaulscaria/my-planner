@@ -43,7 +43,7 @@ else if(mode==='saved')body.innerHTML='<div class="ksl-intro">Your personally sa
 else body.innerHTML='<div class="ksl-intro">Search words and phrases across the complete Douay-Rheims Bible.</div><div class="ksl-search"><input data-search placeholder="Search: Holy Spirit, wisdom, mercy…"><button data-search-go>Search</button></div><div class="ksl-results" data-results></div>';
 }
 function themeView(id){const t=THEMES.find(x=>x.id===id);if(!t)return;theme=id;mode='theme';render();const body=$('.ksl-body',root);body.innerHTML='<button class="ksl-back" data-back>← All themes</button><h3 class="ksl-theme-title">'+esc(t.name)+'</h3><p class="ksl-intro">'+esc(t.desc)+'</p><div class="ksl-intro">150 selected Scripture passages · '+(language==='both'?'Malayalam + English':language==='ml'?'Malayalam':'English')+'</div><div class="ksl-list">'+t.refs.map((r,i)=>'<article class="ksl-passage"><div class="ksl-ref">'+(i+1)+'. '+esc(r)+'</div><button data-open-ref="'+esc(r)+'">Read passage ↗</button><button data-save-ref="'+esc(r)+'">Save reference ☆</button></article>').join('')+'</div>';}
-function parseRef(ref){const m=ref.match(/^(.+?)\s+(\d+)(?::(\d+))?/);if(!m)return null;let name=m[1].toLowerCase().replace(/\s*\(.*\)/,'').replace(/\s+/g,' ');const alias={'psalm':'psalms','psalms':'psalms','1 samuel':'1-kings','2 samuel':'2-kings','1 kings':'3-kings','2 kings':'4-kings','joshua':'josue','ezra':'1-esdras','nehemiah':'2-esdras','1 chronicles':'1-paralipomenon','2 chronicles':'2-paralipomenon','song of songs':'canticle-of-canticles','sirach':'ecclesiasticus','ecclesiasticus':'ecclesiasticus','isaiah':'isaie','jeremiah':'jeremie','hosea':'osee','obadiah':'abdias','jonah':'jonas','micah':'micheas','habakkuk':'habacuc','zephaniah':'sophonias','haggai':'aggeus','zechariah':'zacharias','malachi':'malachie','revelation':'apocalypse'};const b=BOOKS.find(x=>x[0].toLowerCase()===name)||BOOKS.find(x=>x[1]===alias[name]);return b?{slug:b[1],name:b[0],chapter:Number(m[2]),verse:m[3]?Number(m[3]):null}:null;}
+function parseRef(ref){const m=ref.match(/^(.+?)\s+(\d+)(?::(\d+)(?:[–-](\d+))?)?/);if(!m)return null;let name=m[1].toLowerCase().replace(/\s*\(.*\)/,'').replace(/\s+/g,' ');const alias={'psalm':'psalms','psalms':'psalms','1 samuel':'1-kings','2 samuel':'2-kings','1 kings':'3-kings','2 kings':'4-kings','joshua':'josue','ezra':'1-esdras','nehemiah':'2-esdras','1 chronicles':'1-paralipomenon','2 chronicles':'2-paralipomenon','song of songs':'canticle-of-canticles','sirach':'ecclesiasticus','ecclesiasticus':'ecclesiasticus','isaiah':'isaie','jeremiah':'jeremie','hosea':'osee','obadiah':'abdias','jonah':'jonas','micah':'micheas','habakkuk':'habacuc','zephaniah':'sophonias','haggai':'aggeus','zechariah':'zacharias','malachi':'malachie','revelation':'apocalypse'};const b=BOOKS.find(x=>x[0].toLowerCase()===name)||BOOKS.find(x=>x[1]===alias[name]);return b?{slug:b[1],name:b[0],chapter:Number(m[2]),verse:m[3]?Number(m[3]):null,verseEnd:m[4]?Number(m[4]):(m[3]?Number(m[3]):null)}:null;}
 async function chapterLoad(slug,ch){
  const key=slug+'/'+ch;if(cache[key])return cache[key];
  const bookMeta=BOOKS.find(b=>b[1]===slug);
@@ -91,9 +91,9 @@ async function readChapter(slug,ch,focus){
   const bookMeta=BOOKS.find(b=>b[1]===slug),bookName=d.book_title||(bookMeta?bookMeta[0]:slug);
   const normalize=rows=>{const ordered=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>Number(a.verse)-Number(b.verse));if(!ordered.length)throw Error('This chapter returned no verses. Please retry.');if(ordered.some((v,i)=>!Number.isInteger(Number(v.verse))||Number(v.verse)!==i+1||!String(v.text||'').trim()))throw Error('The chapter data appears incomplete or out of order. It has not been displayed as a complete chapter.');return ordered;};
   const ordered=normalize(d.verses),mlOrdered=mlData?normalize(mlData.verses):null;
-  const selected=focus?ordered.filter(v=>Number(v.verse)===Number(focus)):ordered;
+  const selected=focus?ordered.filter(v=>Number(v.verse)>=Number(focus.start)&&Number(v.verse)<=Number(focus.end)):ordered;
   if(focus&&!selected.length)throw Error('Verse '+focus+' was not found in '+bookName+' '+ch+'.');
-  const mlSelected=mlOrdered?(focus?mlOrdered.filter(v=>Number(v.verse)===Number(focus)):mlOrdered):[];
+  const mlSelected=mlOrdered?(focus?mlOrdered.filter(v=>Number(v.verse)>=Number(focus.start)&&Number(v.verse)<=Number(focus.end)):mlOrdered):[];
   const chapterCount=bookMeta?bookMeta[2]:ch;
   const verseHtml=selected.map(v=>{
    const ml=mlSelected.find(x=>Number(x.verse)===Number(v.verse));
@@ -109,7 +109,7 @@ async function readChapter(slug,ch,focus){
   target.innerHTML='<p class="ksl-error">'+esc(msg)+'</p>'+(language!=='en'?'<p><a href="https://thiruvachanam.in/" target="_blank" rel="noopener noreferrer">Open official POC Malayalam Bible ↗</a></p>':'')+'<button data-retry-chapter>Retry</button>';
  }
 }
-async function openRef(ref){const p=parseRef(ref);if(!p)return;mode='books';book=p.slug;chapter=p.chapter;render();await readChapter(book,chapter,p.verse);}
+async function openRef(ref){const p=parseRef(ref);if(!p)return;mode='books';book=p.slug;chapter=p.chapter;render();await readChapter(book,chapter,p.verse?{start:p.verse,end:p.verseEnd||p.verse}:null);}
 async function search(q){
  const target=$('[data-results]',root);if(!q.trim())return;
  target.innerHTML='<p class="ksl-muted">Searching Scripture…</p>';
