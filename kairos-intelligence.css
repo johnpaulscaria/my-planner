@@ -1,0 +1,20 @@
+/* Kairos World Intelligence — scoped to the World workspace */
+html[data-kairos-world="worldly"] .kairos-intel{
+  margin:18px 0 22px;padding:22px;border:1px solid #5665a2;border-radius:20px;
+  background:radial-gradient(ellipse at 95% 0%,#5342a044,transparent 42%),linear-gradient(135deg,#222c55,#1c2442);
+  box-shadow:0 16px 42px #080b2466,inset 0 1px #ffffff12;color:#f7f5ff;
+}
+.kairos-intel-head{display:flex;align-items:flex-start;gap:14px}
+.kairos-intel-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#6855df,#247f9f);color:white;font-size:20px}
+.kairos-intel-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#8ce8df}
+.kairos-intel h3{margin:5px 0;color:#fff;font-size:21px}
+.kairos-intel p{margin:0;color:#c5cbe7;font-size:13px;line-height:1.55}
+.kairos-intel-compose{display:flex;gap:9px;margin-top:17px}
+.kairos-intel-compose input{flex:1;min-width:0;background:#151d39!important;border:1px solid #4c5b91!important;color:#fff!important;border-radius:12px!important;padding:13px 14px!important}
+.kairos-intel-compose button,.kairos-intel-apply{border:1px solid #8a8be0!important;background:linear-gradient(135deg,#6658dc,#287d9d)!important;color:#fff!important;border-radius:12px!important;padding:11px 16px!important;font-weight:750}
+.kairos-intel-output{margin-top:14px;color:#eef0ff;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.kairos-intel-actions{display:grid;gap:8px;margin-top:10px}
+.kairos-intel-action{padding:10px 12px;border:1px solid #465789;border-radius:11px;background:#182343;color:#eef1ff;font-size:12px}
+.kairos-intel-actions .kairos-intel-apply{justify-self:start;margin-top:4px}
+.kairos-intel-note{margin-top:10px!important;font-size:11px!important;color:#aeb9df!important}
+@media(max-width:600px){.kairos-intel{padding:17px!important}.kairos-intel-compose{flex-direction:column}.kairos-intel-compose button{width:100%}}
