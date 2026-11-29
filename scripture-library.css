@@ -13,3 +13,14 @@
 .ksl-verse-content{flex:1;min-width:0}.ksl-translation{padding:2px 0 8px}.ksl-translation p{margin:4px 0 8px;line-height:1.7;white-space:normal}.ksl-translation-label{display:block;color:#c6a36b;font:700 9px Arial;letter-spacing:.12em;margin:2px 0 5px}
 .ksl-verse-content .ksl-translation+.ksl-translation{border-top:1px solid #b38e5933;padding-top:9px}
 @media(max-width:600px){.ksl-language-bar{align-items:flex-start;gap:8px}.ksl-language-bar>span{width:100%;margin-left:0}.ksl-verse{gap:8px}}
+
+/* Thematic collection: compact, calm reading flow */
+.ksl-theme-meta{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 16px;color:#d7c39f;font:11px Arial,sans-serif}
+.ksl-theme-meta span{border:1px solid #b38e5944;background:#21180fc9;border-radius:20px;padding:7px 11px}
+.ksl-theme-passage{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px}
+.ksl-theme-passage .ksl-ref{margin:0;display:flex;gap:8px;align-items:center}
+.ksl-theme-passage .ksl-ref span{color:#b99a6b;font-weight:400;min-width:22px}
+.ksl-passage-actions{display:flex;gap:7px;flex:none}
+.ksl-passage-actions button{margin:0;white-space:nowrap}
+.ksl-passage-actions .ksl-read-button{background:#c6a36b;color:#21170d;border-color:#d7b77f;font-weight:700}
+@media(max-width:600px){.ksl-theme-passage{align-items:flex-start;flex-direction:column}.ksl-passage-actions{width:100%}.ksl-passage-actions button{flex:1}}
