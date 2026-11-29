@@ -24,3 +24,8 @@
 .ksl-passage-actions button{margin:0;white-space:nowrap}
 .ksl-passage-actions .ksl-read-button{background:#c6a36b;color:#21170d;border-color:#d7b77f;font-weight:700}
 @media(max-width:600px){.ksl-theme-passage{align-items:flex-start;flex-direction:column}.ksl-passage-actions{width:100%}.ksl-passage-actions button{flex:1}}
+
+/* POC-only thematic library: hide language selector until authorized POC text integration exists. */
+.ksl-language-bar{display:none!important}
+.ksl-source-note{font-size:.88rem;opacity:.78;margin:1rem 0}
+.ksl-passage-actions a.ksl-read-button{display:inline-flex;align-items:center;text-decoration:none}
