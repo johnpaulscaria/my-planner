@@ -825,12 +825,12 @@ Dates must be YYYY-MM-DD. Use local date. Do not create events for vague dates; 
   },
   apply(actions) {
     if(!Array.isArray(actions)||!actions.length) throw new Error("There are no actions to apply.");
-    const validDate = d => /^\\d{4}-\\d{2}-\\d{2}$/.test(d||'') && !Number.isNaN(parse(d).getTime()) && fmt(parse(d))===d;
+    const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d||'') && !Number.isNaN(parse(d).getTime()) && fmt(parse(d))===d;
     const prepared = actions.map(a => {
       if(a.type==="add_event") {
         if(!String(a.title||'').trim()||!validDate(a.date)) throw new Error("An event needs a title and a valid date.");
         const end= a.end && validDate(a.end) && a.end>=a.date ? a.end : '';
-        return {type:a.type,event:{id:uid(),title:String(a.title).trim(),cat:CATS[a.category]?a.category:'other',date:a.date,end,time:/^([01]\\d|2[0-3]):[0-5]\\d$/.test(a.time||'')?a.time:'',repeat:'none',remind:1,items:(Array.isArray(a.checklist)?a.checklist:[]).filter(x=>String(x).trim()).slice(0,20).map(t=>({t:String(t).trim(),d:false})),plan:''}};
+        return {type:a.type,event:{id:uid(),title:String(a.title).trim(),cat:CATS[a.category]?a.category:'other',date:a.date,end,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time||'')?a.time:'',repeat:'none',remind:1,items:(Array.isArray(a.checklist)?a.checklist:[]).filter(x=>String(x).trim()).slice(0,20).map(t=>({t:String(t).trim(),d:false})),plan:''}};
       }
       if(a.type==="add_habit") {
         if(!String(a.title||'').trim()) throw new Error("A daily task needs a title.");
