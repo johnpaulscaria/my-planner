@@ -797,68 +797,6 @@ async function gpt(system, user, json) {
 }
 const errText = e => e && e.nokey ? 'Add your OpenAI API key in ⚙️ Settings first.' : 'Something went wrong: ' + (e && e.message || e);
 
-/* ---------- Kairos World Intelligence bridge ---------- */
-window.KairosWorldAI = {
-  snapshot() {
-    return {
-      today: today(),
-      events: S.events.slice(0, 80).map(e => ({id:e.id,title:e.title,date:e.date,end:e.end||'',time:e.time||'',category:e.cat||'other'})),
-      dailyTasks: S.habits.map(h => ({id:h.id,title:h.t,auto:h.auto||'',start:h.start,completed:hdone(h,today())})),
-      reading: {books:S.books.length,pagesToday:pagesOn(today()),words:S.words.length}
-    };
-  },
-  async think(instruction) {
-    const context = this.snapshot();
-    const system = `You are Kairos Intelligence, an in-app assistant for the user's For World workspace. Today is ${context.today}.
-You can only propose actions supported by this app:
-- add_event: {type,title,date,end?,time?,category?,checklist?}
-- add_habit: {type,title}
-- complete_habit: {type,habitId}
-- move_event: {type,eventId,date}
-Never invent IDs. Use only IDs in the supplied app data. If the user asks for an unsupported operation, explain that clearly and do not propose a fake action. If key details are missing, ask a concise question and return no actions. Never delete data. Do not claim an action has been performed.
-Return ONLY JSON: {"message":"short helpful response","actions":[...]}.
-Dates must be YYYY-MM-DD. Use local date. Do not create events for vague dates; ask. For add_event category must be one of birthday,travel,bills,work,health,other. Keep action count small and only what the user asked for.`;
-    const raw = await gpt(system, JSON.stringify({instruction, appData:context}), true);
-    let parsed;
-    try { parsed=JSON.parse(raw); } catch(e) { throw new Error("Kairos couldn't read the assistant response. Please try again."); }
-    return {message:String(parsed.message||"Here is what I understood."),actions:Array.isArray(parsed.actions)?parsed.actions:[]};
-  },
-  apply(actions) {
-    if(!Array.isArray(actions)||!actions.length) throw new Error("There are no actions to apply.");
-    const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d||'') && !Number.isNaN(parse(d).getTime()) && fmt(parse(d))===d;
-    const prepared = actions.map(a => {
-      if(a.type==="add_event") {
-        if(!String(a.title||'').trim()||!validDate(a.date)) throw new Error("An event needs a title and a valid date.");
-        const end= a.end && validDate(a.end) && a.end>=a.date ? a.end : '';
-        return {type:a.type,event:{id:uid(),title:String(a.title).trim(),cat:CATS[a.category]?a.category:'other',date:a.date,end,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time||'')?a.time:'',repeat:'none',remind:1,items:(Array.isArray(a.checklist)?a.checklist:[]).filter(x=>String(x).trim()).slice(0,20).map(t=>({t:String(t).trim(),d:false})),plan:''}};
-      }
-      if(a.type==="add_habit") {
-        if(!String(a.title||'').trim()) throw new Error("A daily task needs a title.");
-        return {type:a.type,habit:{id:uid(),t:String(a.title).trim(),start:today()}};
-      }
-      if(a.type==="complete_habit") {
-        const h=S.habits.find(x=>x.id===a.habitId);
-        if(!h) throw new Error("One of the daily tasks could not be found. Refresh and try again.");
-        return {type:a.type,habitId:h.id};
-      }
-      if(a.type==="move_event") {
-        const e=S.events.find(x=>x.id===a.eventId);
-        if(!e||!validDate(a.date)) throw new Error("One of the events or dates could not be verified.");
-        return {type:a.type,eventId:e.id,date:a.date};
-      }
-      throw new Error("Kairos received an action it is not allowed to perform.");
-    });
-    prepared.forEach(a=>{
-      if(a.type==="add_event") S.events.push(a.event);
-      else if(a.type==="add_habit") S.habits.push(a.habit);
-      else if(a.type==="complete_habit") { const d=S.done[today()]||(S.done[today()]=[]); if(!d.includes(a.habitId)) d.push(a.habitId); }
-      else if(a.type==="move_event") { const e=S.events.find(x=>x.id===a.eventId); e.date=a.date; if(e.end&&e.end<a.date)e.end=''; }
-    });
-    save(); render();
-    return prepared.length;
-  }
-};
-
 function addMsg(who, text, extra) {
   const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = text;
   $('#msgs').appendChild(d); if (extra) $('#msgs').appendChild(extra);
