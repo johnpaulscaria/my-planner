@@ -6,3 +6,38 @@
 @media(min-width:1200px){.kairos-home .home-content{max-width:1320px}.kairos-command{padding:19px 22px}.kairos-month-grid .home-day{min-height:50px}}
 @media(max-width:900px){.kairos-dashboard-grid{grid-template-columns:1fr}.kairos-overview-column{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.kairos-overview-metrics{grid-column:1/-1}.kairos-notice-preview{grid-column:1/-1}}
 @media(max-width:600px){.kairos-dashboard-intro{padding:18px 0 10px}.kairos-dashboard-intro h1{font-size:34px}.kairos-command{padding:12px;margin-top:6px}.kairos-ai-compact .kairos-chat-form{flex-direction:row}.kairos-ai-compact .kairos-chat-form button{min-width:80px;min-height:42px}.kairos-ai-compact .kairos-ai-copy p{font-size:9px}.kairos-overview-column{grid-template-columns:1fr}.kairos-overview-metrics{grid-column:auto}.kairos-calendar-nav strong{min-width:82px;font-size:9px}.kairos-calendar-nav{gap:3px}.kairos-calendar-nav button{padding:6px}.kairos-month-grid .home-day{min-height:39px}.kairos-home-event-form{flex-wrap:wrap}.kairos-home-event-form input:first-child{flex-basis:100%}.kairos-home-event-form button{flex:1}}
+
+
+/* Compact laptop command centre: keep the useful overview in a balanced two-column view. */
+@media (min-width: 901px) {
+  .kairos-home .home-content { max-width: 1360px; }
+  .kairos-dashboard-intro { padding: 14px 0 10px; }
+  .kairos-dashboard-intro h1 { font-size: clamp(30px, 3.4vw, 43px); margin: 5px 0; }
+  .kairos-command { margin: 7px 0 18px; padding: 15px 18px; }
+  .kairos-command-head { margin-bottom: 9px; }
+  .kairos-command-head h2 { font-size: 18px; }
+  .kairos-ai-compact { padding: 11px 14px; }
+  .kairos-ai-compact .kairos-ai-copy { margin-bottom: 8px; }
+  .kairos-ai-compact .kairos-ai-copy p { max-width: 760px; }
+  .kairos-ai-compact .kairos-prompt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kairos-ai-compact .kairos-mic-row { margin: 6px 0 0; }
+  .kairos-dashboard-grid { grid-template-columns: minmax(0, 1.35fr) minmax(310px, .9fr); gap: 11px; margin-top: 10px; }
+  .kairos-calendar-card { padding: 12px; }
+  .kairos-month-weekdays { margin: 9px 0 4px; }
+  .kairos-month-grid .home-day { min-height: 39px; }
+  .kairos-home-agenda { margin-top: 9px; padding-top: 8px; }
+  .kairos-overview-column { gap: 8px; }
+  .kairos-overview-metrics article { padding: 8px; }
+  .kairos-overview-metrics strong { font-size: 20px; margin: 3px 0 1px; }
+  .kairos-today-panel { padding: 11px; }
+  .kairos-priority-list { max-height: 145px; }
+  .kairos-notice-preview { padding: 10px 12px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .kairos-home .home-header { min-height: 48px; }
+  .kairos-home-hero { padding-top: 8px; padding-bottom: 7px; }
+  .kairos-home-hero p { font-size: 11px; }
+  .kairos-ai-compact .kairos-ai-copy p { display: none; }
+  .kairos-ai-compact .kairos-messages { max-height: 64px; }
+  .kairos-month-grid .home-day { min-height: 34px; }
+}
