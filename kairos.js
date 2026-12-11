@@ -1,7 +1,7 @@
 /* Kairos workspace routing. World and Heaven stay separate. */
 (function(){
 'use strict';
-const worldly=new Set(['cal','daily','up','books','words','quotes','week','board','chat','dash']);
+const worldly=new Set(['cal','daily','up','books','words','quotes','week','chat','dash']);
 const $=s=>document.querySelector(s);
 let current='';
 function showHome(){
