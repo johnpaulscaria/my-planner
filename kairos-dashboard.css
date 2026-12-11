@@ -84,3 +84,65 @@
   .kairos-command { display: block; }
   .kairos-dashboard-grid { display: grid; grid-template-columns: 1fr; }
 }
+
+
+/* Kairos Home v7 — fit the command centre and whiteboard on a laptop screen. */
+@media (min-width: 901px) {
+  .kairos-home .home-header { height: 52px !important; min-height: 52px !important; padding: 0 4vw !important; }
+  .kairos-home .home-content { width: min(1320px, calc(100% - 72px)) !important; max-width: 1320px !important; padding: 8px 0 20px !important; }
+  .kairos-home .kairos-dashboard-intro { max-width: none !important; display:flex; align-items:center; justify-content:space-between; gap:24px; padding: 3px 0 9px !important; margin:0 0 3px !important; }
+  .kairos-home .kairos-dashboard-intro h1 { font-size: clamp(27px, 2.6vw, 36px) !important; line-height:1.02 !important; margin:5px 0 4px !important; }
+  .kairos-home .kairos-dashboard-intro p { font-size:11px !important; }
+  .kairos-home .kairos-hero-meta { min-width:180px; }
+  .kairos-home .kairos-command { grid-template-columns:minmax(0,1fr) minmax(430px,.98fr) !important; grid-template-areas:"head calendar" "assistant calendar" "overview calendar" !important; gap:8px 12px !important; margin:3px 0 10px !important; padding:10px !important; }
+  .kairos-home .kairos-command-head { margin:0 !important; min-height:30px; }
+  .kairos-home .kairos-command-head h2 { font-size:16px !important; margin:2px 0 !important; }
+  .kairos-home .kairos-ai-compact { padding:9px 11px !important; }
+  .kairos-home .kairos-ai-compact .kairos-ai-copy { margin-bottom:6px !important; }
+  .kairos-home .kairos-ai-compact .kairos-ai-copy h3 { font-size:13px !important; }
+  .kairos-home .kairos-ai-compact .kairos-chat-form input { min-height:36px !important; }
+  .kairos-home .kairos-ai-compact .kairos-prompt-chips { margin-top:5px !important; }
+  .kairos-home .kairos-ai-compact .kairos-mic-row { margin-top:4px !important; }
+  .kairos-home .kairos-ai-compact .kairos-messages { max-height:44px !important; margin-top:4px !important; }
+  .kairos-home .kairos-dashboard-grid { display:contents !important; }
+  .kairos-home .kairos-calendar-card { grid-area:calendar !important; height:100% !important; padding:10px !important; }
+  .kairos-home .kairos-month-weekdays { margin:8px 0 4px !important; }
+  .kairos-home .kairos-month-grid .home-day { min-height:clamp(27px,3.5vh,34px) !important; }
+  .kairos-home .kairos-home-agenda { margin-top:8px !important; padding-top:8px !important; }
+  .kairos-home .kairos-overview-column { grid-area:overview !important; display:grid !important; grid-template-rows:auto 1fr !important; gap:7px !important; }
+  .kairos-home .kairos-overview-metrics { gap:6px !important; }
+  .kairos-home .kairos-overview-metrics article { padding:7px 9px !important; }
+  .kairos-home .kairos-overview-metrics strong { font-size:19px !important; margin:2px 0 !important; }
+  .kairos-home .kairos-today-panel { padding:9px 11px !important; }
+  .kairos-home .kairos-priority-list { max-height:68px !important; }
+  .kairos-home .kairos-whiteboard-launch { min-height:104px; display:grid; grid-template-columns:1fr minmax(300px,.9fr); align-items:center; gap:18px; margin:0 0 12px; padding:11px 16px; border:1px solid #3b463a; border-radius:15px; background:linear-gradient(110deg,#131a15,#19231c); color:#edf2e9; overflow:hidden; }
+  .kairos-home .kairos-whiteboard-copy h2 { margin:4px 0 3px; font:600 17px Manrope,sans-serif; letter-spacing:-.03em; }
+  .kairos-home .kairos-whiteboard-copy p { margin:0; color:#a7b1a3; font-size:10px; }
+  .kairos-home .kairos-whiteboard-copy button { margin-top:7px; padding:6px 10px; border:0; border-radius:8px; background:#dce9ce; color:#172018; font-size:10px; font-weight:750; cursor:pointer; }
+  .kairos-home .kairos-whiteboard-preview { height:78px; position:relative; display:flex; align-items:center; justify-content:center; gap:12px; }
+  .kairos-home .wb-note { z-index:2; display:block; width:105px; min-height:54px; padding:8px; border-radius:3px 3px 7px 7px; box-shadow:0 5px 12px #0006; color:#303329; font:700 10px Georgia,serif; transform:rotate(-3deg); }
+  .kairos-home .wb-note small { font:9px -apple-system,sans-serif; opacity:.75; }
+  .kairos-home .wb-yellow { background:#e8d58e; }
+  .kairos-home .wb-blue { background:#a9c8d8; transform:rotate(2deg) translateY(5px); }
+  .kairos-home .wb-pink { background:#e3b8c1; transform:rotate(-1deg) translateY(-3px); }
+  .kairos-home .wb-thread { position:absolute; z-index:1; width:40px; height:1px; background:#d4d9bd; transform:rotate(20deg); opacity:.7; }
+  .kairos-home .wb-thread-one { left:31%; top:34px; }
+  .kairos-home .wb-thread-two { right:29%; top:42px; transform:rotate(-16deg); }
+  .kairos-home .kairos-finance { margin-top:12px !important; }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .kairos-home .home-content { padding-top:4px !important; }
+  .kairos-home .kairos-dashboard-intro h1 { font-size:27px !important; }
+  .kairos-home .kairos-month-grid .home-day { min-height:26px !important; }
+  .kairos-home .kairos-whiteboard-launch { min-height:92px; padding:8px 14px; }
+  .kairos-home .kairos-whiteboard-preview { height:68px; }
+}
+@media (max-width: 900px) {
+  .kairos-home .kairos-whiteboard-launch { display:grid; grid-template-columns:1fr; gap:12px; margin:12px 0; padding:15px; border:1px solid #3b463a; border-radius:14px; background:#131a15; color:#edf2e9; }
+  .kairos-home .kairos-whiteboard-copy h2 { margin:5px 0; font-size:18px; }
+  .kairos-home .kairos-whiteboard-copy p { color:#a7b1a3; font-size:11px; }
+  .kairos-home .kairos-whiteboard-copy button { padding:9px 12px; border:0; border-radius:8px; background:#dce9ce; color:#172018; font-weight:700; }
+  .kairos-home .kairos-whiteboard-preview { min-height:78px; display:flex; justify-content:center; gap:8px; }
+  .kairos-home .wb-note { width:29%; min-height:58px; padding:8px; border-radius:4px; color:#303329; font:700 10px Georgia,serif; }
+  .kairos-home .wb-yellow { background:#e8d58e; }.kairos-home .wb-blue { background:#a9c8d8; }.kairos-home .wb-pink { background:#e3b8c1; }
+}
