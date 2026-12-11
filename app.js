@@ -12,7 +12,7 @@ const nice = ds => parse(ds).toLocaleDateString('en', { weekday: 'short', day: '
 const CATS = { birthday: ['🎂 Birthday', '#e0559c'], travel: ['✈️ Travel', '#0ea5a5'], bills: ['💳 Bills', '#8b5cf6'], work: ['💼 Work', '#3b6ef5'], health: ['🩺 Health', '#ef7a3c'], other: ['📌 Other', '#6b7280'] };
 const cat = e => CATS[e.cat] || CATS.other;
 
-const BLANK = () => ({ events: [], habits: [], done: {}, books: [], reads: {}, words: [], quotes: [] });
+const BLANK = () => ({ events: [], habits: [], done: {}, books: [], reads: {}, words: [], quotes: [], boardNotes: [], boardConnections: [] });
 let S = BLANK(), tab = 'dash', sel = today(), view = new Date(), wk = 0, hist = [];
 view.setDate(1);
 const cfg = () => { try { return JSON.parse(localStorage.getItem('planner.cfg') || '{}'); } catch (e) { return {}; } };
@@ -63,6 +63,7 @@ function render() {
   if (tab === 'words') rWords();
   if (tab === 'quotes') rQuotes();
   if (tab === 'dash') rDash();
+  if (tab === 'board') window.KairosNoticeBoard?.render();
 }
 function evRows(ds) {
   const list = eventsOn(ds);
@@ -1013,7 +1014,23 @@ window.KairosPlannerAPI = {
     const book={id:uid(),title:title.slice(0,160),author:String(input.author||'').slice(0,120),mood:'literary',pages:0,status:'want',rating:0,started:'',finished:'',thoughts:'',notes:''};
     S.books.push(book); save(); render(); return {ok:true,id:book.id,title:book.title};
   },
-  createQuote(input) {
+  getBoardNotes(){ if(!Array.isArray(S.boardNotes))S.boardNotes=[]; return S.boardNotes; },
+  getBoardConnections(){ if(!Array.isArray(S.boardConnections))S.boardConnections=[]; return S.boardConnections; },
+  createBoardNote(input){
+    if(!Array.isArray(S.boardNotes))S.boardNotes=[];
+    const title=String(input.title||'').trim().slice(0,120),body=String(input.body||'').trim().slice(0,12000);
+    if(!title&&!body&&!input.url)return {ok:false,error:'Add a title, note or link first.'};
+    const note={id:uid(),type:input.type==='clip'?'clip':'note',title:title||(input.type==='clip'?'Clipped reference':'Untitled note'),body,url:String(input.url||'').trim().slice(0,1200),color:['yellow','blue','pink','green','violet'].includes(input.color)?input.color:'yellow',x:Number.isFinite(+input.x)?Math.max(1,Math.min(92,+input.x)):8+Math.random()*25,y:Number.isFinite(+input.y)?Math.max(1,Math.min(80,+input.y)):8+Math.random()*20,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+    S.boardNotes.unshift(note);save();return {ok:true,id:note.id};
+  },
+  updateBoardNote(id,patch){
+    const note=this.getBoardNotes().find(n=>n.id===id);if(!note)return {ok:false,error:'Note not found.'};
+    ['title','body','url','color','x','y'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(patch,k)){if(k==='x'||k==='y')note[k]=Math.max(1,Math.min(92,Number(patch[k])||1));else if(k==='color'&&['yellow','blue','pink','green','violet'].includes(patch[k]))note[k]=patch[k];else if(k==='title')note[k]=String(patch[k]).slice(0,120);else if(k==='body')note[k]=String(patch[k]).slice(0,12000);else if(k==='url')note[k]=String(patch[k]).slice(0,1200);}});
+    note.updatedAt=new Date().toISOString();save();return {ok:true};
+  },
+  deleteBoardNote(id){S.boardNotes=this.getBoardNotes().filter(n=>n.id!==id);S.boardConnections=this.getBoardConnections().filter(c=>c.a!==id&&c.b!==id);save();return {ok:true};},
+  connectBoardNotes(a,b){if(!a||!b||a===b)return {ok:false};const links=this.getBoardConnections();const i=links.findIndex(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));if(i>=0)links.splice(i,1);else links.push({a,b,id:uid()});save();return {ok:true,connected:i<0};},
+  createQuote(input){
     const quote=String(input.text || '').trim();
     if(!quote) return {ok:false,error:'A quote needs text.'};
     if(!Array.isArray(S.quotes)) S.quotes=[];
