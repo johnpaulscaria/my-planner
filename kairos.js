@@ -45,6 +45,8 @@ function enterWorld(which){
  const button=$('#tabs [data-t="dash"]');if(button)button.click();
 }
 document.addEventListener('click',e=>{
+ const board=e.target.closest('[data-open-board]');
+ if(board){e.preventDefault();enterWorld('worldly');setTimeout(()=>document.querySelector('#tabs button[data-t="board"]')?.click(),80);return;}
  const entry=e.target.closest('[data-enter-world]');
  if(entry){e.preventDefault();enterWorld(entry.dataset.enterWorld);return;}
  if(e.target.closest('[data-home-return]')){e.preventDefault();showHome();return;}
