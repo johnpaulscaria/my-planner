@@ -81,7 +81,7 @@
     <section class="kairos-whiteboard" id="kairos-whiteboard" aria-label="Personal whiteboard">
       <header class="kwb-header"><div><span class="kw-eyebrow">KAIROS / YOUR THINKING SPACE</span><h2>Whiteboard</h2><p>Your notes and ideas stay here. Write, sketch, paste images and connect thoughts.</p></div><span id="kwb-save-state">Saved on this device</span></header>
       <div class="kwb-toolbar" role="toolbar" aria-label="Whiteboard tools">
-        <button type="button" data-wb-mode="write" class="active">✎ Write</button><button type="button" data-wb-mode="draw">〰 Marker</button><button type="button" data-wb-mode="erase">⌫ Eraser</button>
+        <button type="button" data-wb-mode="write" class="active">✎ Write</button><button type="button" id="kwb-add-note">＋ Add writing area</button><button type="button" data-wb-mode="draw">〰 Marker</button><button type="button" data-wb-mode="erase">⌫ Eraser</button>
         <span class="kwb-tool-divider"></span><label>Ink <input id="kwb-color" type="color" value="#d8e5cc"></label><label>Size <input id="kwb-size" type="range" min="1" max="24" value="4"></label>
         <label>Font <select id="kwb-font"><option value="marker">Marker</option><option value="hand">Handwritten</option><option value="clean">Clean</option></select></label>
         <button type="button" id="kwb-image">＋ Image</button><input type="file" id="kwb-image-file" accept="image/*" multiple hidden><button type="button" id="kwb-clear-drawing">Clear drawing</button>
