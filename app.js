@@ -1007,6 +1007,12 @@ window.KairosPlannerAPI = {
     const item={id:uid(),text:quote.slice(0,1200),author:String(input.author||'').slice(0,160),note:'',created:new Date().toISOString()};
     S.quotes.push(item); save(); render(); return {ok:true,id:item.id,title:'Quote saved'};
   },
+  async askAI(prompt,context){
+    if(!sb || !user) return {error:'Sign in to your Kairos planner account to use AI actions.'};
+    const {data,error}=await sb.functions.invoke('kairos-ai',{body:{action:'chat',prompt,context}});
+    if(error) return {error:error.message || 'Kairos AI is unavailable.'};
+    return data || {error:'No response from Kairos AI.'};
+  },
   refresh(){ render(); },
   snapshot(){ return {events:S.events,habits:S.habits,books:S.books.map(b=>({title:b.title,status:b.status})),words:S.words.length}; }
 };
