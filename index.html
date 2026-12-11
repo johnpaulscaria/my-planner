@@ -26,9 +26,9 @@
   <link rel="stylesheet" href="aevum-spiritual.css?v=cathedral-3d-20261128-11">
   <link rel="stylesheet" href="scripture-library.css?v=thematic-bilingual-20261129-1">
   <link rel="stylesheet" href="reading-room.css?v=1">
-  <link rel="stylesheet" href="kairos-assistant.css?v=dashboard-noticeboard-v5">
-  <link rel="stylesheet" href="notice-board.css?v=dashboard-noticeboard-v5">
-  <link rel="stylesheet" href="kairos-dashboard.css?v=compact-home-v6">
+  <link rel="stylesheet" href="kairos-assistant.css?v=dashboard-noticeboard-v6">
+  <link rel="stylesheet" href="notice-board.css?v=dashboard-noticeboard-v6">
+  <link rel="stylesheet" href="kairos-dashboard.css?v=command-centre-v7">
   <link rel="stylesheet" href="kairos-finance.css?v=finance-v0.2">
 </head>
 <body>
@@ -70,9 +70,13 @@
             <form class="kairos-capture-form" id="kairos-capture-form"><input id="kairos-capture-input" type="text" maxlength="240" autocomplete="off" placeholder="Add a task…"><button type="submit" aria-label="Add task">＋</button></form>
             <ul class="kairos-priority-list" id="kairos-priority-list"></ul>
           </section>
-          <section class="kairos-notice-preview"><div><span class="kairos-panel-kicker">THINKING SPACE</span><h3>Notice Board</h3><p>Pin thoughts, collect references and connect the dots.</p></div><button type="button" data-t="board">Open board ↗</button></section>
+          
         </section>
       </div>
+    </section>
+    <section class="kairos-whiteboard-launch" aria-label="Kairos whiteboard">
+      <div class="kairos-whiteboard-copy"><span class="kairos-panel-kicker">THINKING SPACE / WHITEBOARD</span><h2>Put your thoughts on the wall.</h2><p>Sticky notes, long-form write-ups, saved links and connected ideas—all on one editable canvas.</p><button type="button" data-open-board>Open whiteboard ↗</button></div>
+      <div class="kairos-whiteboard-preview" aria-hidden="true"><span class="wb-note wb-yellow">Big ideas<br><small>Start anywhere.</small></span><span class="wb-note wb-blue">Research links<br><small>Keep the useful bits.</small></span><span class="wb-note wb-pink">Connect the dots<br><small>See the pattern.</small></span><i class="wb-thread wb-thread-one"></i><i class="wb-thread wb-thread-two"></i></div>
     </section>
     <section class="kairos-finance" id="kairos-finance-centre" aria-label="InvestIQ and Understand Money"><div class="kf-brand">KAIROS FINANCE / INVESTIQ + UNDERSTAND MONEY</div><div class="kf-head"><div><h2>Understand your money. Make informed decisions.</h2><p>Cash flow, bills, savings, portfolio and market research — in one private financial workspace.</p></div><span id="kairos-finance-status">CONNECTING…</span></div><div id="kairos-finance-app"></div></section>
     <div class="home-section-head"><span>YOUR WORKSPACES</span><span>01 — 02</span></div>
@@ -158,10 +162,10 @@
 <script src="reading-bridge.js?v=secure-ai-progress-20261128-1"></script>
 <script src="reading-room.js?v=secure-ai-progress-20261128-1"></script>
 <script src="upgrade.js"></script>
-<script src="kairos.js?v=world-board-nav-v1"></script>
-<script src="kairos-assistant.js?v=dashboard-noticeboard-v5"></script>
-<script src="kairos-home.js?v=dashboard-noticeboard-v5"></script>
-<script src="notice-board.js?v=dashboard-noticeboard-v5"></script>
+<script src="kairos.js?v=world-board-nav-v2"></script>
+<script src="kairos-assistant.js?v=dashboard-noticeboard-v6"></script>
+<script src="kairos-home.js?v=dashboard-noticeboard-v6"></script>
+<script src="notice-board.js?v=dashboard-noticeboard-v6"></script>
 <script src="kairos-finance.js?v=finance-v0.2"></script>
 <script src="aevum-spiritual.js?v=cathedral-bootstrap-20261128-8"></script>
 <script src="poc-bible-adapter.js?v=poc-api-adapter-20261129-1"></script>
