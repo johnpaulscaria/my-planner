@@ -846,7 +846,7 @@ $('#cfg').onclick = openCfg;
 if ('Notification' in window && Notification.permission === 'granted') $('#bell').textContent = '🔔 Alerts on';
 
 /* ---------- cloud sync (Supabase) ---------- */
-const sb = (window.supabase && window.PLANNER_CFG) ? supabase.createClient(PLANNER_CFG.url, PLANNER_CFG.key) : null;
+const sb = (window.supabase && window.PLANNER_CFG) ? supabase.createClient(PLANNER_CFG.url, PLANNER_CFG.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'kairos-planner-auth-v1' } }) : null;
 let user = null, pushT = null, cloud = 'out';
 function badge() { $('#acct').textContent = !sb ? '☁️ Off' : cloud === 'ok' ? '☁️ Synced' : cloud === 'busy' ? '☁️ Syncing…' : cloud === 'err' ? '☁️ Offline' : '☁️ Sign in'; }
 function push() {
@@ -968,3 +968,45 @@ render(); notify(); setInterval(() => { const t = (document.activeElement || {})
 addMsg('a', 'Hi! Tell me what you want to plan, like a trip, a birthday, or a new routine, and I will help you organise it.');
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+
+
+// Public, narrowly-scoped actions for Kairos AI. Mutations go through the same
+// planner save/sync path as the normal interface; Heaven remains untouched.
+window.KairosPlannerAPI = {
+  createEvent(input) {
+    const title = String(input.title || '').trim();
+    const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(input.date || '') ? input.date : today();
+    if (!title) return { ok:false, error:'An event needs a title.' };
+    const allowed = ['birthday','travel','bills','work','health','other'];
+    const ev = {
+      id: uid(), title:title.slice(0,120), cat:allowed.includes(input.cat) ? input.cat : 'other',
+      date, end: input.end && input.end >= date && /^\\d{4}-\\d{2}-\\d{2}$/.test(input.end) ? input.end : '',
+      time: /^([01]\\d|2[0-3]):[0-5]\\d$/.test(input.time || '') ? input.time : '',
+      repeat:'none', remind: input.remind === false ? -1 : 1,
+      items: Array.isArray(input.items) ? input.items.slice(0,12).map(x=>({t:String(x).slice(0,120),d:false})) : [],
+      plan: String(input.plan || '').slice(0,2000)
+    };
+    S.events.push(ev); sel=date; save(); render(); return {ok:true,id:ev.id,title:ev.title};
+  },
+  createHabit(input) {
+    const title=String(input.title || '').trim();
+    if(!title) return {ok:false,error:'A habit needs a title.'};
+    const habit={id:uid(),t:title.slice(0,120),start:today()};
+    S.habits.push(habit); save(); render(); return {ok:true,id:habit.id,title:habit.t};
+  },
+  createBook(input) {
+    const title=String(input.title || '').trim();
+    if(!title) return {ok:false,error:'A book needs a title.'};
+    const book={id:uid(),title:title.slice(0,160),author:String(input.author||'').slice(0,120),mood:'literary',pages:0,status:'want',rating:0,started:'',finished:'',thoughts:'',notes:''};
+    S.books.push(book); save(); render(); return {ok:true,id:book.id,title:book.title};
+  },
+  createQuote(input) {
+    const quote=String(input.text || '').trim();
+    if(!quote) return {ok:false,error:'A quote needs text.'};
+    if(!Array.isArray(S.quotes)) S.quotes=[];
+    const item={id:uid(),text:quote.slice(0,1200),author:String(input.author||'').slice(0,160),note:'',created:new Date().toISOString()};
+    S.quotes.push(item); save(); render(); return {ok:true,id:item.id,title:'Quote saved'};
+  },
+  refresh(){ render(); },
+  snapshot(){ return {events:S.events,habits:S.habits,books:S.books.map(b=>({title:b.title,status:b.status})),words:S.words.length}; }
+};
