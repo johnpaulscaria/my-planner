@@ -21,7 +21,7 @@ function summary(){
  const invested=cache.tx.filter(x=>x.direction==='EXPENSE'&&x.category==='Investment').reduce((s,x)=>s+Number(x.amount),0)+cache.manual.filter(x=>x.direction==='EXPENSE'&&x.category==='Investment').reduce((s,x)=>s+Number(x.amount),0);
  const cost=cache.holdings.reduce((s,x)=>s+Number(x.quantity)*Number(x.average_buy_price),0);
  const value=cache.holdings.reduce((s,x)=>s+Number(x.quantity)*Number(x.reference_price??x.average_buy_price),0);
- return {income,expense,invested,cost,value,pnl:value-cost};
+ return {income,expense,invested,cost,value,pnl:value-cost,openBills:cache.bills.filter(b=>!b.is_paid).length,goalCount:cache.goals.length,budgetCount:cache.budgets.length};
 }
 function render(){
  const root=$('kairos-finance-app');if(!root)return;
@@ -52,6 +52,7 @@ function render(){
  c.innerHTML='<div class="kf-metrics">'+[['Holdings',cache.holdings.length],['Invested',fmt(s.cost)],['Reference value',fmt(s.value)],['P/L',fmt(s.pnl)]].map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('')+'</div><section><h3>Portfolio holdings</h3>'+ (cache.holdings.length?'<div class="kf-table"><table><tr><th>Symbol</th><th>Qty</th><th>Avg buy</th><th>Reference</th><th>P/L</th></tr>'+cache.holdings.map(h=>'<tr><td>'+esc(h.symbol)+'</td><td>'+h.quantity+'</td><td>'+fmt(h.average_buy_price)+'</td><td>'+fmt(h.reference_price??h.average_buy_price)+'</td><td>'+fmt((Number(h.reference_price??h.average_buy_price)-Number(h.average_buy_price))*Number(h.quantity))+'</td></tr>').join('')+'</table></div>':'<p>No holdings found in your InvestIQ account.</p>')+'</section><section><h3>Market research</h3><p>Historical scanner uses the configured Groww connector. If the API token is not configured or expired, it will report that rather than invent data.</p><button id="kf-scan">Run NSE research scan</button><div id="kf-scan-result"></div></section>';
  $('kf-scan').onclick=async()=>{const out=$('kf-scan-result');out.textContent='Fetching market data…';try{const {data,error}=await client.functions.invoke('groww-market-data',{body:{action:'scan'}});if(error)throw error;if(!data?.configured){out.textContent=data?.error||'Market data is not configured.';return;}if(data.error)throw Error(data.error);out.innerHTML='<p>Fetched '+esc(data.fetchedAt)+' · '+esc(data.note||'')+'</p><h4>Intraday candidates</h4>'+((data.intradayTop||[]).map(x=>'<p>'+esc(x.symbol)+' · '+x.score+'/100 · '+esc(x.pattern)+'</p>').join('')||'<p>No confirmed candidates. WAIT.</p>')+'<h4>2–10 day watchlist</h4>'+((data.dailyTop||[]).map(x=>'<p>'+esc(x.symbol)+' · '+x.score+'/100 · '+esc(x.pattern)+'</p>').join('')||'<p>No confirmed candidates.</p>');}catch(e){out.textContent=e.message||'Market scan failed.';}};
  }
+ root.querySelectorAll('[data-bill-paid]').forEach(b=>b.onclick=async()=>{const {error}=await client.from('money_bills').update({is_paid:true}).eq('id',b.dataset.billPaid).eq('user_id',user.id);if(error){alert(error.message);return;}await refresh();});
  setStatus('CONNECTED · INVESTIQ FINANCIAL DATA');
 }
 function rows(list,sms){if(!list.length)return '<p>No transactions recorded.</p>';return list.map(x=>'<div class="kf-row"><span><b>'+esc(x.merchant||x.title||'Transaction')+'</b><small>'+esc(x.category||'Other')+' · '+esc((x.occurred_at||x.occurred_on||'').slice(0,10))+' · '+(sms?'Bank sync':'Manual')+'</small></span><strong class="'+(x.direction==='INCOME'?'income':'expense')+'">'+(x.direction==='INCOME'?'+':'−')+fmt(x.amount)+'</strong></div>').join('');}
@@ -61,9 +62,8 @@ async function refresh(){
  const qs=await Promise.all(tables.map(t=>client.from(t).select('*').eq('user_id',user.id).limit(1000)));
  if(qs.some(q=>q.error)){const err=qs.find(q=>q.error).error;setStatus('DATA ERROR · '+err.message);return;}
  [cache.tx,cache.manual,cache.budgets,cache.goals,cache.bills,cache.holdings,cache.accounts]=qs.map(q=>q.data||[]);
- // Bind paid buttons after rendering, including overview.
+ // Render data from the signed-in account.
  render();
- document.querySelectorAll('[data-bill-paid]').forEach(b=>b.onclick=async()=>{await client.from('money_bills').update({is_paid:true}).eq('id',b.dataset.billPaid).eq('user_id',user.id);await refresh();});
  window.KairosFinanceSnapshot=summary();
 }
 async function insert(table,row){const {error}=await client.from(table).insert(row);if(error){alert(error.message);return;}await refresh();}
