@@ -26,10 +26,10 @@
   <link rel="stylesheet" href="aevum-spiritual.css?v=cathedral-3d-20261128-11">
   <link rel="stylesheet" href="scripture-library.css?v=thematic-bilingual-20261129-1">
   <link rel="stylesheet" href="reading-room.css?v=1">
-  <link rel="stylesheet" href="kairos-assistant.css?v=dashboard-noticeboard-v6">
-  <link rel="stylesheet" href="notice-board.css?v=dashboard-noticeboard-v6">
-  <link rel="stylesheet" href="kairos-dashboard.css?v=command-centre-v7">
-  <link rel="stylesheet" href="kairos-finance.css?v=finance-v0.2">
+  <link rel="stylesheet" href="kairos-assistant.css?v=dashboard-noticeboard-v7">
+  <link rel="stylesheet" href="notice-board.css?v=dashboard-noticeboard-v7">
+  <link rel="stylesheet" href="kairos-dashboard.css?v=home-workspaces-v8">
+  <link rel="stylesheet" href="kairos-finance.css?v=finance-v0.2">\n  <link rel="stylesheet" href="kairos-whiteboard.css?v=whiteboard-v1">
 </head>
 <body>
 <section id="kairos-home" class="kairos-home" aria-label="Choose your Kairos workspace">
@@ -74,24 +74,26 @@
         </section>
       </div>
     </section>
-    <section class="kairos-whiteboard-launch" aria-label="Kairos whiteboard">
-      <div class="kairos-whiteboard-copy"><span class="kairos-panel-kicker">THINKING SPACE / WHITEBOARD</span><h2>Put your thoughts on the wall.</h2><p>Sticky notes, long-form write-ups, saved links and connected ideas—all on one editable canvas.</p><button type="button" data-open-board>Open whiteboard ↗</button></div>
-      <div class="kairos-whiteboard-preview" aria-hidden="true"><span class="wb-note wb-yellow">Big ideas<br><small>Start anywhere.</small></span><span class="wb-note wb-blue">Research links<br><small>Keep the useful bits.</small></span><span class="wb-note wb-pink">Connect the dots<br><small>See the pattern.</small></span><i class="wb-thread wb-thread-one"></i><i class="wb-thread wb-thread-two"></i></div>
+    <section class="kairos-workspace-strip" aria-label="Main workspaces">
+      <button class="kairos-workspace-tile finance-tile" type="button" data-scroll-finance><span class="kw-eyebrow">01 / FINANCE</span><strong>Finance</strong><small>Money · Budget · Portfolio</small><b>Open finance ↗</b></button>
+      <button class="kairos-workspace-tile world-tile" type="button" data-enter-world="worldly"><span class="kw-eyebrow">02 / WORKSPACE</span><strong>World</strong><small>Plan · Build · Learn · Grow</small><b>Open workspace ↗</b></button>
+      <button class="kairos-workspace-tile heaven-tile" type="button" data-enter-world="spiritual"><span class="kw-eyebrow">03 / PERSONAL</span><strong>Heaven</strong><small>Prayer · Scripture · Reflection</small><b>Open space ↗</b></button>
+    </section>
+    <section class="kairos-whiteboard" id="kairos-whiteboard" aria-label="Personal whiteboard">
+      <header class="kwb-header"><div><span class="kw-eyebrow">KAIROS / YOUR THINKING SPACE</span><h2>Whiteboard</h2><p>Your notes and ideas stay here. Write, sketch, paste images and connect thoughts.</p></div><span id="kwb-save-state">Saved on this device</span></header>
+      <div class="kwb-toolbar" role="toolbar" aria-label="Whiteboard tools">
+        <button type="button" data-wb-mode="write" class="active">✎ Write</button><button type="button" data-wb-mode="draw">〰 Marker</button><button type="button" data-wb-mode="erase">⌫ Eraser</button>
+        <span class="kwb-tool-divider"></span><label>Ink <input id="kwb-color" type="color" value="#d8e5cc"></label><label>Size <input id="kwb-size" type="range" min="1" max="24" value="4"></label>
+        <label>Font <select id="kwb-font"><option value="marker">Marker</option><option value="hand">Handwritten</option><option value="clean">Clean</option></select></label>
+        <button type="button" id="kwb-image">＋ Image</button><input type="file" id="kwb-image-file" accept="image/*" multiple hidden><button type="button" id="kwb-clear-drawing">Clear drawing</button>
+      </div>
+      <div class="kwb-workspace" id="kwb-workspace">
+        <canvas id="kwb-canvas" aria-label="Drawing layer"></canvas>
+        <div id="kwb-editor" class="kwb-editor marker-font" contenteditable="true" spellcheck="true" data-placeholder="Start writing here… Add plans, ideas, research, questions, sketches and images. Paste an image directly with Cmd/Ctrl + V."></div>
+      </div>
+      <footer class="kwb-footer"><span>WRITE · DRAW · PASTE IMAGES · KEEP YOUR IDEAS</span><span>Autosaves in this browser</span></footer>
     </section>
     <section class="kairos-finance" id="kairos-finance-centre" aria-label="InvestIQ and Understand Money"><div class="kf-brand">KAIROS FINANCE / INVESTIQ + UNDERSTAND MONEY</div><div class="kf-head"><div><h2>Understand your money. Make informed decisions.</h2><p>Cash flow, bills, savings, portfolio and market research — in one private financial workspace.</p></div><span id="kairos-finance-status">CONNECTING…</span></div><div id="kairos-finance-app"></div></section>
-    <div class="home-section-head"><span>YOUR WORKSPACES</span><span>01 — 02</span></div>
-    <div class="home-choices">
-      <button type="button" class="home-choice world-choice" data-enter-world="worldly">
-        <span class="choice-topline"><span class="choice-symbol">◈</span><span class="choice-index">01 / WORKSPACE</span></span>
-        <span class="choice-copy"><strong>World</strong><small>Plan · Build · Learn · Grow</small></span>
-        <span class="choice-bottom"><span>OPEN WORKSPACE</span><span class="choice-arrow">↗</span></span>
-      </button>
-      <button type="button" class="home-choice heaven-choice" data-enter-world="spiritual">
-        <span class="choice-topline"><span class="choice-symbol">✝</span><span class="choice-index">02 / PERSONAL</span></span>
-        <span class="choice-copy"><strong>Heaven</strong><small>Prayer · Scripture · Reflection</small></span>
-        <span class="choice-bottom"><span>OPEN SPACE</span><span class="choice-arrow">↗</span></span>
-      </button>
-    </div>
     <div class="home-footnote"><span>ONE DAY AT A TIME.</span><span>FOCUS WITH INTENTION</span></div>
   </main>
 </section><div class="app-shell">
@@ -163,9 +165,9 @@
 <script src="reading-room.js?v=secure-ai-progress-20261128-1"></script>
 <script src="upgrade.js"></script>
 <script src="kairos.js?v=world-board-nav-v2"></script>
-<script src="kairos-assistant.js?v=dashboard-noticeboard-v6"></script>
-<script src="kairos-home.js?v=dashboard-noticeboard-v6"></script>
-<script src="notice-board.js?v=dashboard-noticeboard-v6"></script>
+<script src="kairos-assistant.js?v=dashboard-noticeboard-v7"></script>
+<script src="kairos-home.js?v=dashboard-noticeboard-v7"></script>\n<script src="kairos-whiteboard.js?v=whiteboard-v1"></script>
+<script src="notice-board.js?v=dashboard-noticeboard-v7"></script>
 <script src="kairos-finance.js?v=finance-v0.2"></script>
 <script src="aevum-spiritual.js?v=cathedral-bootstrap-20261128-8"></script>
 <script src="poc-bible-adapter.js?v=poc-api-adapter-20261129-1"></script>
