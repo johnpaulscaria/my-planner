@@ -59,3 +59,62 @@
 @media(max-width:760px){.kairos-command-grid{grid-template-columns:1fr}.kairos-assistant-box{padding:16px}.kairos-command-bottom{grid-template-columns:1fr}.kairos-command-head{margin-bottom:18px}}
 @media(max-width:420px){.kairos-command{padding:17px;border-radius:18px}.kairos-chat-form button{padding:9px}.kairos-capture-form{flex-wrap:wrap}.kairos-capture-form input{flex-basis:100%}.kairos-capture-form select{flex:1}.kairos-command-stats{gap:6px}.kairos-command-stat{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){.kairos-orb:after,.kairos-mic.is-listening{animation:none!important}}
+
+/* Kairos Experience v2 — calm, AI-first Home */
+.kairos-home{background:radial-gradient(ellipse at 82% 4%,#243b2838,transparent 34%),#0b0d0b;color:#f2f4ed}
+.kairos-home .home-content{max-width:1180px}
+.kairos-home .home-header{max-width:1240px}
+.kairos-home-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:42px 0 30px}
+.kairos-home-hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-.065em;margin:15px 0}
+.kairos-home-hero p{max-width:560px;font-size:15px;color:#a9b1a5}
+.kairos-hero-meta{display:grid;grid-template-columns:10px auto;align-items:center;gap:8px 10px;margin-bottom:12px;color:#b5c0b0;font-size:9px;letter-spacing:.14em}
+.kairos-hero-meta small{grid-column:2;color:#7f8c80;letter-spacing:0;font-size:11px}
+.kairos-live-dot{width:8px;height:8px;border-radius:50%;background:#b9e98a;box-shadow:0 0 14px #b9e98a88}
+.kairos-command{padding:clamp(18px,3vw,30px);border:1px solid #303a30;border-radius:22px;background:linear-gradient(145deg,#141a15,#101410 70%);box-shadow:0 25px 80px #0004}
+.kairos-command-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.kairos-command-head h2{margin:5px 0 0;font:650 24px Manrope,sans-serif;letter-spacing:-.04em}
+.kairos-command-kicker,.kairos-ai-eyebrow,.kairos-panel-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#a8c78b}
+.kairos-core-status{font-size:9px;letter-spacing:.12em;color:#b5d99c;border:1px solid #3b5237;border-radius:30px;padding:7px 11px}
+.kairos-ai-workbench{padding:clamp(18px,3vw,28px);border:1px solid #344237;border-radius:17px;background:radial-gradient(ellipse at 95% 0%,#a4ce7b0c,transparent 40%),#111713}
+.kairos-ai-copy{display:flex;align-items:flex-start;gap:15px;margin-bottom:22px}
+.kairos-orb{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#d9f3b5,#8caf70);color:#172017;font:800 25px Manrope}
+.kairos-ai-copy h3{margin:5px 0 6px;font:650 clamp(18px,2.3vw,24px) Manrope;letter-spacing:-.04em}
+.kairos-ai-copy p{margin:0;color:#9da99e;font-size:12px;line-height:1.6;max-width:600px}
+.kairos-chat-form{display:flex;gap:10px}
+.kairos-chat-form input{min-height:52px;padding:14px 16px;background:#0b100d;border:1px solid #3b493d;border-radius:12px;color:#f3f5ef;font-size:13px}
+.kairos-chat-form button{min-width:140px;border:0;border-radius:12px;background:#c9e7a6;color:#172015;font-size:12px;font-weight:800}
+.kairos-prompt-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kairos-prompt-chips button{border:1px solid #354237;border-radius:30px;background:#18211a;color:#b9c8b8;font-size:10px;padding:7px 11px}
+.kairos-prompt-chips button:hover{border-color:#78946c;color:#e7f0df}
+.kairos-mic-row{display:flex;align-items:center;gap:9px;margin-top:13px;color:#8e9b8f;font-size:10px}
+.kairos-mic{width:29px;height:29px;border-radius:50%;padding:0;background:#1d2b20;border:1px solid #455b43;color:#cde7b4}
+.kairos-mic.is-listening{background:#b5d98c;color:#172015;box-shadow:0 0 0 5px #b5d98c20}
+.kairos-messages{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto;margin-top:14px}
+.kairos-message{max-width:88%;padding:10px 13px;border-radius:12px;font-size:12px;line-height:1.6;white-space:pre-wrap}
+.kairos-message.is-user{align-self:flex-end;background:#26372a;color:#e7f1e2}
+.kairos-message.is-assistant{align-self:flex-start;background:#1a211c;border:1px solid #303d32;color:#d5dfd3}
+.kairos-home-lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.kairos-today-panel{min-width:0;padding:19px;border:1px solid #303a30;border-radius:16px;background:#131914}
+.kairos-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kairos-panel-heading h3{font:650 17px Manrope;margin:5px 0 0;letter-spacing:-.03em}
+.kairos-panel-date,.kairos-task-count{font-size:10px;color:#8d9a8e}
+.kairos-command-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.kairos-command-stat{padding:12px;border:1px solid #303b31;border-radius:11px;background:#182019}
+.kairos-command-stat strong{display:block;font:700 23px Manrope;color:#d5e8c4}
+.kairos-command-stat span{font-size:9px;color:#8f9c90}
+.kairos-briefing-list,.kairos-priority-list{list-style:none;padding:0;margin:0}
+.kairos-briefing-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #29332a;font-size:11px}
+.kairos-briefing-list li>span:last-child{display:grid;gap:3px}
+.kairos-briefing-list small{color:#8e9a8e;font-size:10px}
+.brief-dot{width:7px;height:7px;flex:none;border-radius:50%;margin-top:5px;background:#9bbd7d}
+.brief-dot-cyan{background:#8fbdb1}.brief-dot-gold{background:#d1b47a}
+.kairos-capture-form{display:flex;gap:6px;margin:15px 0 10px}
+.kairos-capture-form input{min-width:0;padding:10px;background:#0c120e;border:1px solid #344236;border-radius:9px;font-size:11px}
+.kairos-capture-form select{width:75px;padding:8px;background:#0c120e;border:1px solid #344236;border-radius:9px;font-size:10px}
+.kairos-capture-form button{width:36px;flex:none;background:#c9e7a6;color:#172015;border:0;font-size:17px;padding:0}
+.kairos-priority-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #29332a;font-size:11px}
+.kairos-priority-list label{display:flex;align-items:center;gap:9px;min-width:0}
+.kairos-priority-list label span{overflow-wrap:anywhere}
+.kairos-priority-list small{flex:none;color:#8d9a8e;font-size:9px}
+.kairos-priority-list .priority-empty{color:#89968a}
+@media(max-width:760px){.kairos-home-hero{align-items:flex-start;flex-direction:column;padding:30px 0 20px}.kairos-hero-meta{margin:0}.kairos-home-lower{grid-template-columns:1fr}.kairos-chat-form{flex-direction:column}.kairos-chat-form button{min-height:43px}.kairos-command-stats{gap:6px}.kairos-command-stat{padding:9px}.kairos-command-stat strong{font-size:20px}}
