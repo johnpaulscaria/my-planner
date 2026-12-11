@@ -26,7 +26,9 @@
   <link rel="stylesheet" href="aevum-spiritual.css?v=cathedral-3d-20261128-11">
   <link rel="stylesheet" href="scripture-library.css?v=thematic-bilingual-20261129-1">
   <link rel="stylesheet" href="reading-room.css?v=1">
-  <link rel="stylesheet" href="kairos-assistant.css?v=experience-v2">
+  <link rel="stylesheet" href="kairos-assistant.css?v=dashboard-noticeboard-v3">
+  <link rel="stylesheet" href="notice-board.css?v=dashboard-noticeboard-v3">
+  <link rel="stylesheet" href="kairos-dashboard.css?v=dashboard-noticeboard-v3">
   <link rel="stylesheet" href="kairos-finance.css?v=finance-v0.2">
 </head>
 <body>
@@ -36,27 +38,39 @@
     <div class="home-header-actions"><span class="home-date" id="home-date-label">YOUR PERSONAL SPACE</span><span class="home-avatar">JP</span></div>
   </header>
   <main class="home-content">
-    <div class="home-intro kairos-home-hero">
-      <div><span class="home-overline">YOUR PERSONAL OPERATING SPACE</span><h1>Make room for<br><em>what matters.</em></h1><p>One place to think clearly, organise your life and move things forward.</p></div>
-      <div class="kairos-hero-meta"><span class="kairos-live-dot"></span><span>YOUR DAY, IN VIEW</span><small>Today, in focus</small></div>
+    <div class="home-intro kairos-home-hero kairos-dashboard-intro">
+      <div><span class="home-overline" id="kairos-home-date">YOUR PERSONAL COMMAND CENTRE</span><h1>Make room for <em>what matters.</em></h1><p>Everything important, in one clear view.</p></div>
+      <div class="kairos-hero-meta"><span class="kairos-live-dot"></span><span id="kairos-home-greeting">YOUR DAY, IN VIEW</span><small id="kairos-home-sync">Your space is ready</small></div>
     </div>
     <section class="kairos-command" id="kairos-command-centre" aria-label="Kairos personal command centre">
       <div class="kairos-command-head"><div><span class="kairos-command-kicker">KAIROS INTELLIGENCE</span><h2 id="kairos-greeting">Good day.</h2></div><span class="kairos-core-status" id="kairos-core-status">READY</span></div>
-      <div class="kairos-ai-workbench">
-        <div class="kairos-ai-copy"><div class="kairos-orb" aria-hidden="true">κ</div><div><span class="kairos-ai-eyebrow">YOUR AI COMPANION</span><h3>What would you like to get done?</h3><p>Ask naturally. I can organise tasks, schedule events, build habits and keep your plans moving.</p></div></div>
-        <form class="kairos-chat-form" id="kairos-chat-form"><input id="kairos-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="e.g. Plan my day, add a task for tomorrow, create a reading habit…"><button type="submit">Ask Kairos <span>↗</span></button></form>
-        <div class="kairos-prompt-chips"><button type="button" data-kairos-prompt="Plan my day using my current tasks and calendar.">Plan my day</button><button type="button" data-kairos-prompt="Help me organise my priorities this week.">Organise my week</button><button type="button" data-kairos-prompt="Create a daily reading habit for me.">Create a habit</button></div>
+      <div class="kairos-ai-workbench kairos-ai-compact">
+        <div class="kairos-ai-copy"><div class="kairos-orb" aria-hidden="true">κ</div><div><span class="kairos-ai-eyebrow">YOUR AI COMPANION</span><h3>Tell Kairos what you want to do.</h3><p>Create tasks, schedule events, capture ideas and organise your plans in plain language.</p></div></div>
+        <form class="kairos-chat-form" id="kairos-chat-form"><input id="kairos-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="Try: Block 90 minutes tomorrow for project work…"><button type="submit">Ask Kairos <span>↗</span></button></form>
+        <div class="kairos-prompt-chips"><button type="button" data-kairos-prompt="Plan my day using my current tasks and calendar.">Plan my day</button><button type="button" data-kairos-prompt="Add a task for tomorrow to review my priorities.">Add a task</button><button type="button" data-kairos-prompt="Schedule a one-hour focus session tomorrow at 10 AM.">Schedule focus time</button></div>
         <div class="kairos-mic-row"><button type="button" class="kairos-mic" id="kairos-mic" aria-label="Start voice input" aria-pressed="false" title="Speak to Kairos">◉</button><span class="kairos-voice-status" id="kairos-voice-status" aria-live="polite">Or speak your request</span></div>
         <div class="kairos-messages" id="kairos-messages" role="log" aria-live="polite"></div>
       </div>
-      <div class="kairos-home-lower">
-        <section class="kairos-today-panel"><div class="kairos-panel-heading"><div><span class="kairos-panel-kicker">AT A GLANCE</span><h3>Your day</h3></div><span class="kairos-panel-date" id="kairos-briefing-date">Today</span></div>
-          <div class="kairos-command-stats"><div class="kairos-command-stat"><strong id="kairos-open-count">0</strong><span>Open tasks</span></div><div class="kairos-command-stat"><strong id="kairos-events-count">0</strong><span>Events today</span></div><div class="kairos-command-stat"><strong id="kairos-reading-count">0</strong><span>Reading</span></div></div>
-          <ul class="kairos-briefing-list" id="kairos-briefing-list" aria-live="polite"></ul>
+      <div class="kairos-dashboard-grid">
+        <section class="kairos-calendar-card" aria-label="Home calendar">
+          <header class="kairos-dashboard-card-head"><div><span class="kairos-panel-kicker">YOUR SCHEDULE</span><h3>Calendar</h3></div><div class="kairos-calendar-nav"><button type="button" data-home-calendar="prev" aria-label="Previous month">‹</button><strong id="kairos-home-month">Month</strong><button type="button" data-home-calendar="next" aria-label="Next month">›</button><button type="button" data-home-calendar="today">Today</button></div></header>
+          <div class="kairos-month-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="kairos-month-grid" id="kairos-home-month-grid"></div>
+          <div class="kairos-home-agenda"><div class="kairos-agenda-heading"><div><span class="kairos-panel-kicker">SELECTED DAY</span><h4 id="kairos-home-selected-date">Today</h4></div><button type="button" data-home-calendar="add">＋ Add event</button></div><div id="kairos-home-agenda-list"></div>
+            <form id="kairos-home-event-form" class="kairos-home-event-form" hidden><input id="kairos-home-event-title" maxlength="120" placeholder="Event title" required><input id="kairos-home-event-time" type="time" aria-label="Event time"><button type="submit">Save event</button></form>
+          </div>
         </section>
-        <section class="kairos-today-panel kairos-tasks-panel"><div class="kairos-panel-heading"><div><span class="kairos-panel-kicker">YOUR NEXT MOVES</span><h3>Personal tasks</h3></div><span class="kairos-task-count">Live list</span></div>
-          <form class="kairos-capture-form" id="kairos-capture-form"><input id="kairos-capture-input" type="text" maxlength="240" autocomplete="off" placeholder="Add a task or idea…"><select id="kairos-capture-type" aria-label="Capture type"><option value="task">Task</option><option value="idea">Idea</option></select><button type="submit" aria-label="Save">＋</button></form>
-          <ul class="kairos-priority-list" id="kairos-priority-list"></ul>
+        <section class="kairos-overview-column">
+          <div class="kairos-overview-metrics">
+            <article><span>OPEN TASKS</span><strong id="kairos-open-count">0</strong><small>Things to move forward</small></article>
+            <article><span>EVENTS TODAY</span><strong id="kairos-events-count">0</strong><small>On your calendar</small></article>
+            <article><span>READING</span><strong id="kairos-reading-count">0</strong><small>Books in progress</small></article>
+          </div>
+          <section class="kairos-today-panel kairos-tasks-panel"><div class="kairos-panel-heading"><div><span class="kairos-panel-kicker">YOUR NEXT MOVES</span><h3>Tasks</h3></div><span class="kairos-task-count">Quick capture</span></div>
+            <form class="kairos-capture-form" id="kairos-capture-form"><input id="kairos-capture-input" type="text" maxlength="240" autocomplete="off" placeholder="Add a task…"><button type="submit" aria-label="Add task">＋</button></form>
+            <ul class="kairos-priority-list" id="kairos-priority-list"></ul>
+          </section>
+          <section class="kairos-notice-preview"><div><span class="kairos-panel-kicker">THINKING SPACE</span><h3>Notice Board</h3><p>Pin thoughts, collect references and connect the dots.</p></div><button type="button" data-t="board">Open board ↗</button></section>
         </section>
       </div>
     </section>
@@ -93,6 +107,7 @@
       <button data-t="words"><span class="nav-icon">Aa</span><span>Vocabulary</span></button>
       <button data-t="quotes"><span class="nav-icon">❝</span><span>Quotes</span></button>
       <button data-t="week"><span class="nav-icon">◷</span><span>Weekly review</span></button>
+      <button data-t="board"><span class="nav-icon">▧</span><span>Notice Board</span></button>
       <button data-t="chat"><span class="nav-icon accent-icon">✳</span><span>Ask a friend</span><span class="nav-badge">AI</span></button>
     </nav>
     <div class="sidebar-bottom">
@@ -130,6 +145,7 @@
       <section id="v-dash" class="sec"></section>
       <section id="v-up" class="sec"></section>
       <section id="v-week" class="sec"></section>
+      <section id="v-board" class="sec"></section>
       <section id="v-chat" class="sec"><div class="card chat-card"><div class="chat-heading"><span class="chat-symbol">✳</span><div><div class="eyebrow">YOUR PLANNING COMPANION</div><h2>Let's think it through.</h2><p class="mute">Tell me about a trip, event or goal. We'll work through the details together.</p></div></div><div id="msgs"></div><div class="chat-input-row"><input id="chatin" placeholder="What are you planning today?"><button class="p" id="send">Send <span>↗</span></button></div></div></section>
     </main>
     <footer class="workspace-footer"><span>MAKE SPACE FOR WHAT MATTERS</span><span>KAIROS <b>·</b></span></footer>
@@ -143,14 +159,16 @@
 <script src="reading-room.js?v=secure-ai-progress-20261128-1"></script>
 <script src="upgrade.js"></script>
 <script src="kairos.js?v=vocab-ivory-tabs-fix-20261110-10"></script>
-<script src="kairos-assistant.js?v=experience-v2"></script>
+<script src="kairos-assistant.js?v=dashboard-noticeboard-v3"></script>
+<script src="kairos-home.js?v=dashboard-noticeboard-v3"></script>
+<script src="notice-board.js?v=dashboard-noticeboard-v3"></script>
 <script src="kairos-finance.js?v=finance-v0.2"></script>
 <script src="aevum-spiritual.js?v=cathedral-bootstrap-20261128-8"></script>
 <script src="poc-bible-adapter.js?v=poc-api-adapter-20261129-1"></script>
 <script src="scripture-library.js?v=kairos-passages-plus-20261129"></script>
 <script>
 (function(){
-  const labels={cal:'Calendar',daily:'Daily tasks',books:'Reading room',words:'Word bank',quotes:'Quotes',dash:'Overview',up:'Upcoming',week:'Weekly review',chat:'Your companion',journal:'Private journal',rosary:'Daily rosary',bible:'Bible reading'};
+  const labels={cal:'Calendar',daily:'Daily tasks',books:'Reading room',words:'Word bank',quotes:'Quotes',dash:'Overview',up:'Upcoming',week:'Weekly review',board:'Notice Board',chat:'Your companion',journal:'Private journal',rosary:'Daily rosary',bible:'Bible reading'};
   function update(){const b=document.querySelector('#tabs button.on');if(!b)return;const h=document.getElementById('page-title');if(h)h.textContent=labels[b.dataset.t]||'My Planner';}
   document.getElementById('tabs').addEventListener('click',()=>setTimeout(update,0));
   const d=document.getElementById('today-label');if(d)d.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
