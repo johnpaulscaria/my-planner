@@ -10,10 +10,11 @@ let state=load(),busy=false,recognition=null,listening=false;
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(_){}}
 function planner(){try{return JSON.parse(localStorage.getItem('planner.v1')||'{}');}catch(_){return{};}}
 function status(s,error=false){const n=$('kairos-core-status');if(n){n.textContent=s;n.classList.toggle('is-error',error);}}
-function addItem(text,kind='task'){const clean=String(text||'').trim();if(!clean)return false;const item={id:uid(),text:clean.slice(0,240),kind,done:false,createdAt:new Date().toISOString()};(kind==='idea'?state.memories:state.tasks).unshift(item);persist();renderHome();return item;}
+function allTasks(){const api=window.KairosPlannerAPI;return api?.getTasks?api.getTasks():state.tasks;}
+function addItem(text,kind='task',dueDate=''){const clean=String(text||'').trim();if(!clean)return false;let item;if(kind==='task'&&window.KairosPlannerAPI?.createTask){const r=window.KairosPlannerAPI.createTask({text:clean,due_date:dueDate});if(!r.ok)return false;item=window.KairosPlannerAPI.getTasks().find(t=>t.id===r.id)||r;state.tasks=window.KairosPlannerAPI.getTasks();}else{item={id:uid(),text:clean.slice(0,240),kind,done:false,createdAt:new Date().toISOString(),dueDate};(kind==='idea'?state.memories:state.tasks).unshift(item);}persist();renderHome();return item;}
 function append(role,text){const list=$('kairos-messages');if(!list)return;const node=document.createElement('div');node.className='kairos-message '+(role==='user'?'is-user':'is-assistant');node.textContent=text;list.appendChild(node);list.scrollTop=list.scrollHeight;state.conversations.push({role,text:String(text).slice(0,1800),at:new Date().toISOString()});state.conversations=state.conversations.slice(-30);persist();}
 function renderHome(){
- const p=planner(),tasks=state.tasks.filter(t=>!t.done),events=Array.isArray(p.events)?p.events:[],habits=Array.isArray(p.habits)?p.habits:[],books=Array.isArray(p.books)?p.books:[];
+ const p=planner(),tasks=allTasks().filter(t=>!t.done),events=Array.isArray(p.events)?p.events:[],habits=Array.isArray(p.habits)?p.habits:[],books=Array.isArray(p.books)?p.books:[];
  const todayEvents=events.filter(e=>e&&e.date===today()).sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
  const upcoming=events.filter(e=>e&&e.date>today()).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,3);
  const over=document.querySelector('.home-intro .home-overline');if(over)over.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
@@ -25,13 +26,13 @@ function renderHome(){
   ...(tasks.length?['<li><span class="brief-dot brief-dot-cyan"></span><span><b>'+tasks.length+' open tasks</b><small>'+safe(tasks[0].text)+'</small></span></li>']:['<li><span class="brief-dot brief-dot-cyan"></span><span><b>Clear space for one priority</b><small>Ask Kairos to create your next task.</small></span></li>']),
   ...(upcoming.length?upcoming.slice(0,1).map(e=>'<li><span class="brief-dot brief-dot-gold"></span><span><b>Coming up: '+safe(e.title)+'</b><small>'+safe(e.date)+'</small></span></li>'):['<li><span class="brief-dot brief-dot-gold"></span><span><b>Keep room for what matters</b><small>Plan work, learning and rest.</small></span></li>'])
  ].join('');
- const list=$('kairos-priority-list');if(list)list.innerHTML=tasks.slice(0,5).map(t=>'<li><label><input type="checkbox" data-kairos-done="'+safe(t.id)+'"><span>'+safe(t.text)+'</span></label><small>'+(t.kind==='idea'?'Idea':'Task')+'</small></li>').join('')||'<li class="priority-empty">Nothing waiting. Ask Kairos to plan something.</li>';
+ const list=$('kairos-priority-list');if(list)list.innerHTML=tasks.slice(0,5).map(t=>'<li><label><input type="checkbox" data-kairos-done="'+safe(t.id)+'"><span>'+safe(t.text)+'</span></label><small>'+(t.dueDate?'Due '+safe(t.dueDate):'Task')+'</small></li>').join('')||'<li class="priority-empty">Nothing waiting. Ask Kairos to plan something.</li>';
 }
-function context(){const p=planner();return{today:today(),tasks:state.tasks.slice(0,25).map(t=>({text:t.text,done:t.done})),events:(p.events||[]).slice(0,20).map(e=>({title:e.title,date:e.date,time:e.time})),habits:(p.habits||[]).slice(0,20).map(h=>({t:h.t})),books:(p.books||[]).slice(0,20).map(b=>({title:b.title,status:b.status}))};}
+function context(){const p=planner();return{today:today(),tasks:allTasks().slice(0,25).map(t=>({text:t.text,done:t.done})),events:(p.events||[]).slice(0,20).map(e=>({title:e.title,date:e.date,time:e.time})),habits:(p.habits||[]).slice(0,20).map(h=>({t:h.t})),books:(p.books||[]).slice(0,20).map(b=>({title:b.title,status:b.status}))};}
 function runActions(actions){
  const results=[];const api=window.KairosPlannerAPI;
  for(const a of (Array.isArray(actions)?actions.slice(0,5):[])){
-  if(a.type==='create_task'){const v=addItem(a.text,'task');if(v)results.push('Task added: '+v.text);}
+  if(a.type==='create_task'){const v=addItem(a.text,'task',a.due_date||'');if(v)results.push('Task added: '+v.text);}
   else if(a.type==='create_idea'){const v=addItem(a.text,'idea');if(v)results.push('Idea saved: '+v.text);}
   else if(a.type==='create_event'&&api){const v=api.createEvent(a);if(v.ok)results.push('Calendar event created: '+v.title+' ('+a.date+').');else results.push(v.error);}
   else if(a.type==='create_habit'&&api){const v=api.createHabit(a);if(v.ok)results.push('Daily habit created: '+v.title+'.');else results.push(v.error);}
@@ -80,11 +81,12 @@ function setupVoice(){
 function bind(){
  $('kairos-chat-form')?.addEventListener('submit',e=>{e.preventDefault();send();});
  $('kairos-capture-form')?.addEventListener('submit',e=>{e.preventDefault();const input=$('kairos-capture-input'),kind=$('kairos-capture-type')?.value||'task';if(input?.value.trim()){const v=addItem(input.value,kind);input.value='';status(kind==='idea'?'IDEA SAVED':'TASK ADDED');}});
- $('kairos-priority-list')?.addEventListener('change',e=>{const id=e.target?.dataset?.kairosDone;if(!id)return;const t=state.tasks.find(x=>x.id===id);if(t){t.done=!!e.target.checked;t.completedAt=t.done?new Date().toISOString():'';persist();renderHome();}});
+ $('kairos-priority-list')?.addEventListener('change',e=>{const id=e.target?.dataset?.kairosDone;if(!id)return;const t=allTasks().find(x=>x.id===id);if(t){if(window.KairosPlannerAPI?.toggleTask)window.KairosPlannerAPI.toggleTask(id,!!e.target.checked);else{t.done=!!e.target.checked;t.completedAt=t.done?new Date().toISOString():'';}state.tasks=allTasks();persist();renderHome();}});
  const messages=$('kairos-messages');if(messages&&!messages.children.length)state.conversations.slice(-8).forEach(m=>{const n=document.createElement('div');n.className='kairos-message '+(m.role==='user'?'is-user':'is-assistant');n.textContent=m.text;messages.appendChild(n);});
  setupVoice();
+ document.querySelectorAll('[data-kairos-prompt]').forEach(b=>b.addEventListener('click',()=>{const i=$('kairos-chat-input');if(i){i.value=b.dataset.kairosPrompt||'';i.focus();}}));
 }
-function init(){if(!$('kairos-command-centre'))return;renderHome();bind();status('READY · PERSONAL AI');}
+function init(){if(!$('kairos-command-centre'))return;const api=window.KairosPlannerAPI;if(api?.getTasks){const existing=api.getTasks();if(!existing.length&&state.tasks.length){state.tasks.slice().reverse().forEach(t=>api.createTask({text:t.text,due_date:t.dueDate||''}));}state.tasks=api.getTasks();}renderHome();bind();status('READY · PERSONAL AI');}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.KairosCore={refresh:renderHome,addTask:t=>addItem(t,'task'),addIdea:t=>addItem(t,'idea'),getStatus:()=>({mode:'ai-assisted',openTasks:state.tasks.filter(t=>!t.done).length,savedIdeas:state.memories.length})};
 })();
