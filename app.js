@@ -846,7 +846,7 @@ $('#cfg').onclick = openCfg;
 if ('Notification' in window && Notification.permission === 'granted') $('#bell').textContent = '🔔 Alerts on';
 
 /* ---------- cloud sync (Supabase) ---------- */
-const sb = (window.supabase && window.PLANNER_CFG) ? supabase.createClient(PLANNER_CFG.url, PLANNER_CFG.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'kairos-planner-auth-v1' } }) : null;
+const sb = (window.supabase && window.PLANNER_CFG) ? supabase.createClient(PLANNER_CFG.url, PLANNER_CFG.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 let user = null, pushT = null, cloud = 'out';
 function badge() { $('#acct').textContent = !sb ? '☁️ Off' : cloud === 'ok' ? '☁️ Synced' : cloud === 'busy' ? '☁️ Syncing…' : cloud === 'err' ? '☁️ Offline' : '☁️ Sign in'; }
 function push() {
