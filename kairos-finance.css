@@ -1,0 +1,22 @@
+
+.kairos-finance{margin:24px 0;padding:22px;border:1px solid #34404b;border-radius:18px;background:#101820;color:#e8edf5;font:inherit}
+.kairos-finance h2{font-size:22px;margin:8px 0}.kairos-finance h3{font-size:16px;margin:8px 0 14px}
+.kairos-finance p,.kf-foot{color:#9eacb9;font-size:12px;line-height:1.6}
+.kf-brand{font-size:11px;letter-spacing:1.8px;color:#7ddfc0;font-weight:700}.kf-brand span{color:#e4b76d}
+.kf-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.kf-nav,.kf-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.kairos-finance button{background:#24333d;color:#e8edf5;border:1px solid #43515a;padding:9px 13px;border-radius:8px;cursor:pointer}
+.kairos-finance button.active,.kairos-finance .kf-actions button:first-child{background:#1d6652;border-color:#388c70}
+.kf-auth{max-width:460px;margin:16px auto;padding:20px;background:#17232d;border:1px solid #33434d;border-radius:14px}
+.kf-auth label,.kf-form label{display:grid;gap:6px;color:#aab8c2;font-size:12px;margin:12px 0}
+.kf-auth input,.kf-form input,.kf-form select{background:#0c141b;color:#f2f5f7;border:1px solid #3a4a55;padding:10px;border-radius:7px;width:100%}
+.kf-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kf-metrics article,.kf-grid section{padding:15px;border:1px solid #34434d;background:#17232d;border-radius:12px}
+.kf-metrics small{display:block;color:#9eacb9;font-size:11px}.kf-metrics strong{display:block;font-size:19px;margin-top:8px}
+.kf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kf-form{display:grid;gap:5px}.kf-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #34414a;font-size:12px}.kf-row span:first-child{display:grid;gap:4px}.kf-row small{color:#96a6b3}.kf-row .income{color:#70d7aa}.kf-row .expense{color:#f19a9a}
+.kf-table{overflow:auto}.kf-table table{width:100%;border-collapse:collapse;font-size:12px}.kf-table td,.kf-table th{text-align:left;padding:9px;border-bottom:1px solid #35424a}.kf-secondary{background:#35434b!important}
+.kf-foot{border-top:1px solid #35424a;padding-top:12px;margin-top:18px}
+@media(max-width:700px){.kf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-grid{grid-template-columns:1fr}.kf-head{align-items:flex-start;flex-direction:column}}
+
+.kf-budget{padding:10px 0;border-bottom:1px solid #34414a;display:grid;gap:7px;font-size:12px}
+.kf-budget span{color:#aab8c2}.kf-budget>div{height:7px;border-radius:20px;background:#34414a;overflow:hidden}
+.kf-budget i{display:block;height:100%;background:#54cba0;border-radius:20px}

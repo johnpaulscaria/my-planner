@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="aevum-spiritual.css?v=cathedral-3d-20261128-11">
   <link rel="stylesheet" href="scripture-library.css?v=thematic-bilingual-20261129-1">
   <link rel="stylesheet" href="reading-room.css?v=1">
+  <link rel="stylesheet" href="kairos-assistant.css?v=core-v0.1">
+  <link rel="stylesheet" href="kairos-finance.css?v=finance-v0.1">
 </head>
 <body>
 <section id="kairos-home" class="kairos-home" aria-label="Choose your Kairos workspace">
@@ -39,6 +41,31 @@
       <h1>Make today<br><em>count.</em></h1>
       <p>A clear space for the work that matters, and the life behind it.</p>
     </div>
+    <section class="kairos-command" id="kairos-command-centre" aria-label="Kairos personal command centre">
+      <div class="kairos-command-head"><span class="kairos-command-kicker">KAIROS CORE / PERSONAL INTELLIGENCE</span><span class="kairos-core-status" id="kairos-core-status">LOCAL MODE</span></div>
+      <div class="kairos-command-grid">
+        <div class="kairos-briefing">
+          <h2 id="kairos-greeting">Good day.</h2><p class="kairos-briefing-date" id="kairos-briefing-date">Your daily briefing</p>
+          <ul class="kairos-briefing-list" id="kairos-briefing-list" aria-live="polite"></ul>
+          <div class="kairos-command-stats">
+            <div class="kairos-command-stat"><strong id="kairos-open-count">0</strong><span>open personal tasks</span></div>
+            <div class="kairos-command-stat"><strong id="kairos-events-count">0</strong><span>events today</span></div>
+            <div class="kairos-command-stat"><strong id="kairos-reading-count">0</strong><span>books in progress</span></div>
+          </div>
+        </div>
+        <section class="kairos-assistant-box" aria-label="Talk to Kairos">
+          <div class="kairos-assistant-top"><div class="kairos-orb" aria-hidden="true">κ</div><div><h3 class="kairos-assistant-title">I'm listening when you are.</h3><p class="kairos-assistant-subtitle">Your personal assistant · push to talk</p></div></div>
+          <div class="kairos-mic-row"><button type="button" class="kairos-mic" id="kairos-mic" aria-label="Start voice input" aria-pressed="false" title="Push to talk">◉</button><span class="kairos-voice-status" id="kairos-voice-status" aria-live="polite">Tap the microphone and speak. Your reply will be spoken aloud.</span></div>
+          <div class="kairos-messages" id="kairos-messages" role="log" aria-live="polite"></div>
+          <form class="kairos-chat-form" id="kairos-chat-form"><input id="kairos-chat-input" type="text" maxlength="600" autocomplete="off" placeholder="Ask about your day or tell me what you need…"><button type="submit">Send ↗</button></form>
+        </section>
+      </div>
+      <div class="kairos-command-bottom">
+        <div><h3 class="kairos-capture-title">QUICK CAPTURE</h3><form class="kairos-capture-form" id="kairos-capture-form"><input id="kairos-capture-input" type="text" maxlength="240" autocomplete="off" placeholder="A task, thought or idea to remember…"><select id="kairos-capture-type" aria-label="Capture type"><option value="task">Task</option><option value="idea">Idea</option></select><button type="submit">Save +</button></form></div>
+        <div><h3 class="kairos-priority-title">YOUR NEXT STEPS</h3><ul class="kairos-priority-list" id="kairos-priority-list"></ul></div>
+      </div>
+    </section>
+    <section class="kairos-finance" id="kairos-finance-centre" aria-label="InvestIQ and Understand Money"><div class="kf-brand">KAIROS FINANCE / INVESTIQ + UNDERSTAND MONEY</div><div class="kf-head"><div><h2>Understand your money. Make informed decisions.</h2><p>Cash flow, bills, savings, portfolio and market research — in one private financial workspace.</p></div><span id="kairos-finance-status">CONNECTING…</span></div><div id="kairos-finance-app"></div></section>
     <div class="home-section-head"><span>YOUR WORKSPACES</span><span>01 — 02</span></div>
     <div class="home-choices">
       <button type="button" class="home-choice world-choice" data-enter-world="worldly">
@@ -121,6 +148,8 @@
 <script src="reading-room.js?v=secure-ai-progress-20261128-1"></script>
 <script src="upgrade.js"></script>
 <script src="kairos.js?v=vocab-ivory-tabs-fix-20261110-10"></script>
+<script src="kairos-assistant.js?v=core-v0.1"></script>
+<script src="kairos-finance.js?v=finance-v0.1"></script>
 <script src="aevum-spiritual.js?v=cathedral-bootstrap-20261128-8"></script>
 <script src="poc-bible-adapter.js?v=poc-api-adapter-20261129-1"></script>
 <script src="scripture-library.js?v=kairos-passages-plus-20261129"></script>
