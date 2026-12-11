@@ -17,3 +17,16 @@
 .kwb-footer{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:#879384;font-size:8px;letter-spacing:.1em}
 @media(min-width:901px){.kairos-home .home-content{width:min(1320px,calc(100% - 72px));max-width:1320px;padding-top:5px}.kairos-home .kairos-dashboard-intro{padding:0 0 5px!important;margin:0 0 2px!important}.kairos-home .kairos-dashboard-intro h1{font-size:27px!important;margin:3px 0!important}.kairos-home .kairos-command{margin:2px 0 8px!important;padding:9px!important;gap:6px 10px!important;grid-template-columns:minmax(0,1fr) minmax(400px,.95fr)!important}.kairos-home .kairos-ai-compact{padding:8px 10px!important}.kairos-home .kairos-ai-compact .kairos-messages{max-height:34px!important}.kairos-home .kairos-month-grid .home-day{min-height:25px!important}.kairos-home .kairos-calendar-card{padding:8px!important}.kairos-home .kairos-home-agenda{margin-top:6px!important;padding-top:6px!important}.kairos-workspace-strip{margin:7px 0 10px}.kairos-workspace-tile{min-height:82px;padding:9px 13px}.kairos-workspace-tile strong{font-size:17px}.kairos-whiteboard{margin-top:8px;padding:14px}.kwb-workspace,.kwb-editor{min-height:430px}}
 @media(max-width:900px){.kairos-workspace-strip{grid-template-columns:1fr}.kairos-workspace-tile{min-height:76px}.kairos-whiteboard{padding:12px}.kwb-header{align-items:flex-start;flex-direction:column}.kwb-workspace,.kwb-editor{min-height:420px}.kwb-editor{padding:16px}.kwb-footer{flex-direction:column}}
+
+/* Spatial canvas: create independent writing areas anywhere on the board. */
+.kwb-workspace{cursor:crosshair}
+.kwb-items{position:absolute;inset:0;z-index:2;min-height:100%;pointer-events:none}
+.kwb-item{position:absolute;min-width:150px;width:220px;min-height:105px;padding:0 10px 10px;border:1px solid #d4d0bd;border-radius:7px;background:#fffdf2;box-shadow:0 4px 14px #28312720;color:#283127;pointer-events:auto;resize:both;overflow:auto}
+.kwb-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;height:25px;margin:0 -3px 5px;cursor:grab;user-select:none;color:#858b7c;font:700 9px Arial,sans-serif;letter-spacing:.1em}
+.kwb-item-head button{border:0;background:transparent;color:#7a8074;cursor:pointer;font-size:13px}
+.kwb-item-body{min-height:66px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;font:600 15px/1.5 "Comic Sans MS","Segoe Print","Bradley Hand",cursive}
+.kwb-item-body:empty:before{content:"Write here…";color:#a5a697;pointer-events:none}
+.kwb-item-body img{max-width:100%;height:auto;display:block;margin:7px 0;border-radius:4px}
+.kwb-item[data-paper="yellow"]{background:#f5e8a9}.kwb-item[data-paper="blue"]{background:#d9eaf0}.kwb-item[data-paper="pink"]{background:#f2dce0}.kwb-item[data-paper="white"]{background:#fffdf2}
+.kwb-workspace.wb-draw .kwb-items,.kwb-workspace.wb-erase .kwb-items{pointer-events:none}
+.kwb-workspace.wb-draw .kwb-item,.kwb-workspace.wb-erase .kwb-item{pointer-events:none}
