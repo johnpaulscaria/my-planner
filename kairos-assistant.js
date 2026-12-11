@@ -142,6 +142,12 @@
   function localReply(message) {
     const q = message.toLowerCase();
     const c = contextSummary();
+    if (/money|finance|budget|expense|income|bill|saving|investment|portfolio|stock|investiq/.test(q)) {
+      const finance = window.KairosFinanceSnapshot;
+      if (!finance) return 'Your financial workspace is separate and private. Sign in to InvestIQ in the Finance section first; then I can summarise your recorded cash flow and portfolio totals. I cannot read your phone SMS inbox directly.';
+      const inr = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value || 0);
+      return 'Your recorded financial snapshot: income ' + inr(finance.income) + ', expenses ' + inr(finance.expense) + ', investments detected ' + inr(finance.invested) + '. Your manually tracked equity portfolio cost is ' + inr(finance.cost) + ' and its reference value is ' + inr(finance.value) + '. These are recorded totals, not live valuations or investment recommendations.';
+    }
     if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q)) {
       return greeting() + '. I’m here. I can help you organise your day, capture tasks and ideas, and review the information already saved in your Kairos planner.';
     }
