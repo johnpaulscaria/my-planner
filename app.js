@@ -1040,7 +1040,17 @@ window.KairosPlannerAPI = {
   async askAI(prompt,context){
     if(!sb || !user) return {error:'Sign in to your Kairos planner account to use AI actions.'};
     const {data,error}=await sb.functions.invoke('kairos-ai',{body:{action:'chat',prompt,context}});
-    if(error) return {error:error.message || 'Kairos AI is unavailable.'};
+    if(error){
+      let detail=error.message || 'Kairos AI is unavailable.';
+      try{
+        const response=error.context;
+        if(response && typeof response.json==='function'){
+          const body=await response.clone().json();
+          if(body?.error)detail=body.error;
+        }
+      }catch(_){}
+      return {error:detail,status:error.status||0};
+    }
     return data || {error:'No response from Kairos AI.'};
   },
   refresh(){ render(); },
