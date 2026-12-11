@@ -42,7 +42,7 @@ function runActions(actions){
  return results;
 }
 function localCommand(text){
- const m=text.match(/^\s*(?:please\s+)?(?:add|create|remind me to|remember to)\s+(?:a task to\s+|a task\s+|task\s+)?(.+)$/i);
+ const m=text.match(/^\s*(?:please\s+)?add task:\s*(.+)$/i);
  if(m){const item=addItem(m[1].replace(/[.!?]+$/,'').trim(),'task');return item?'Added to your Kairos task list: '+item.text+'.':'';}
  const idea=text.match(/^\s*(?:save|capture)\s+(?:this )?(?:idea|thought)[: ]+(.+)$/i);
  if(idea){const item=addItem(idea[1],'idea');return item?'Saved that in your Ideas list.':'';}
