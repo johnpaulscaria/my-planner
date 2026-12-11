@@ -978,7 +978,7 @@ window.KairosPlannerAPI = {
     const title=String(input.text||input.title||'').trim();
     if(!title)return {ok:false,error:'A task needs a title.'};
     if(!Array.isArray(S.kairosTasks))S.kairosTasks=[];
-    const task={id:uid(),text:title.slice(0,240),done:false,createdAt:new Date().toISOString(),dueDate:/^\\d{4}-\\d{2}-\\d{2}$/.test(input.due_date||'')?input.due_date:''};
+    const task={id:uid(),text:title.slice(0,240),done:false,createdAt:new Date().toISOString(),dueDate:/^\d{4}-\d{2}-\d{2}$/.test(input.due_date||'')?input.due_date:''};
     S.kairosTasks.unshift(task);save();render();return {ok:true,id:task.id,title:task.text};
   },
   toggleTask(id,done){
@@ -988,13 +988,13 @@ window.KairosPlannerAPI = {
   },
   createEvent(input) {
     const title = String(input.title || '').trim();
-    const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(input.date || '') ? input.date : today();
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : today();
     if (!title) return { ok:false, error:'An event needs a title.' };
     const allowed = ['birthday','travel','bills','work','health','other'];
     const ev = {
       id: uid(), title:title.slice(0,120), cat:allowed.includes(input.cat) ? input.cat : 'other',
-      date, end: input.end && input.end >= date && /^\\d{4}-\\d{2}-\\d{2}$/.test(input.end) ? input.end : '',
-      time: /^([01]\\d|2[0-3]):[0-5]\\d$/.test(input.time || '') ? input.time : '',
+      date, end: input.end && input.end >= date && /^\d{4}-\d{2}-\d{2}$/.test(input.end) ? input.end : '',
+      time: /^([01]\d|2[0-3]):[0-5]\d$/.test(input.time || '') ? input.time : '',
       repeat:'none', remind: input.remind === false ? -1 : 1,
       items: Array.isArray(input.items) ? input.items.slice(0,12).map(x=>({t:String(x).slice(0,120),d:false})) : [],
       plan: String(input.plan || '').slice(0,2000)
