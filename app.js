@@ -973,6 +973,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 // Public, narrowly-scoped actions for Kairos AI. Mutations go through the same
 // planner save/sync path as the normal interface; Heaven remains untouched.
 window.KairosPlannerAPI = {
+  getTasks(){ return Array.isArray(S.kairosTasks) ? S.kairosTasks : []; },
+  createTask(input){
+    const title=String(input.text||input.title||'').trim();
+    if(!title)return {ok:false,error:'A task needs a title.'};
+    if(!Array.isArray(S.kairosTasks))S.kairosTasks=[];
+    const task={id:uid(),text:title.slice(0,240),done:false,createdAt:new Date().toISOString(),dueDate:/^\\d{4}-\\d{2}-\\d{2}$/.test(input.due_date||'')?input.due_date:''};
+    S.kairosTasks.unshift(task);save();render();return {ok:true,id:task.id,title:task.text};
+  },
+  toggleTask(id,done){
+    if(!Array.isArray(S.kairosTasks))S.kairosTasks=[];
+    const task=S.kairosTasks.find(x=>x.id===id);if(!task)return {ok:false};
+    task.done=!!done;task.completedAt=task.done?new Date().toISOString():'';save();return {ok:true};
+  },
   createEvent(input) {
     const title = String(input.title || '').trim();
     const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(input.date || '') ? input.date : today();
