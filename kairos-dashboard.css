@@ -41,3 +41,46 @@
   .kairos-ai-compact .kairos-messages { max-height: 64px; }
   .kairos-month-grid .home-day { min-height: 34px; }
 }
+
+
+/* Actual laptop dashboard layout: assistant and priorities on the left, calendar on the right. */
+@media (min-width: 901px) {
+  .kairos-home .home-content { width: min(1360px, calc(100% - 56px)); max-width: 1360px; padding-top: 18px; padding-bottom: 16px; }
+  .kairos-home .kairos-dashboard-intro { padding: 4px 0 8px; margin-bottom: 4px; }
+  .kairos-home .kairos-dashboard-intro h1 { font-size: clamp(27px, 2.7vw, 38px); }
+  .kairos-command {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(390px, .95fr);
+    grid-template-areas: "head calendar" "assistant calendar" "overview calendar";
+    align-items: start;
+    gap: 9px 14px;
+    margin: 4px 0 12px;
+    padding: 13px;
+  }
+  .kairos-command-head { grid-area: head; margin: 0; }
+  .kairos-ai-workbench { grid-area: assistant; min-width: 0; }
+  .kairos-dashboard-grid { display: contents; }
+  .kairos-calendar-card { grid-area: calendar; min-width: 0; height: 100%; }
+  .kairos-overview-column { grid-area: overview; min-width: 0; align-self: stretch; }
+  .kairos-month-grid .home-day { min-height: clamp(29px, 4.3vh, 38px); }
+  .kairos-priority-list { max-height: 112px; }
+  .kairos-ai-compact .kairos-ai-copy p { display: none; }
+  .kairos-ai-compact .kairos-messages { max-height: 48px; }
+  .kairos-finance { margin-top: 14px; }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .kairos-home .home-header { min-height: 46px; height: 46px; }
+  .kairos-home .home-content { padding-top: 9px; }
+  .kairos-home .kairos-dashboard-intro { padding: 0 0 4px; }
+  .kairos-home .kairos-dashboard-intro h1 { font-size: 29px; margin: 2px 0; }
+  .kairos-command { padding: 10px 12px; gap: 7px 12px; }
+  .kairos-ai-compact { padding: 8px 10px; }
+  .kairos-ai-compact .kairos-prompt-chips { margin-top: 5px; }
+  .kairos-ai-compact .kairos-prompt-chips button { padding: 4px 7px; }
+  .kairos-month-grid .home-day { min-height: 29px; }
+  .kairos-calendar-card { padding: 10px; }
+}
+@media (max-width: 900px) {
+  .kairos-command { display: block; }
+  .kairos-dashboard-grid { display: grid; grid-template-columns: 1fr; }
+}
